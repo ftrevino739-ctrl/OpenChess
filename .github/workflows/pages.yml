@@ -16,6 +16,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate browser JavaScript
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const html = readFileSync('index.html', 'utf8');
+          const match = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
+          if (!match) throw new Error('OpenChess module script was not found');
+          writeFileSync('/tmp/openchess.mjs', match[1]);
+          NODE
+          node --check /tmp/openchess.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
