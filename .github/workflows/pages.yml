@@ -54,32 +54,30 @@ jobs:
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs';
           const html = readFileSync('index.html', 'utf8');
+          const count = (value) => html.split(value).length - 1;
           const required = [
-            ['single HTML style block', (html.match(/<style>/g) || []).length === 1 && (html.match(/<\\/style>/g) || []).length === 1],
-            ['Google sign-in button', /data-provider="google"/.test(html)],
-            ['GitHub sign-in button', /data-provider="github"/.test(html)],
-            ['only Google and GitHub providers', (html.match(/data-provider="/g) || []).length === 2 && !/data-provider="(?:azure|apple|phone|discord)"/i.test(html)],
-            ['single 3D pawn host', (html.match(/class="pawn-wrap"/g) || []).length === 1],
-            ['single 3D board host', (html.match(/class="board-3d-stage"/g) || []).length === 1],
-            ['real Three.js pawn renderer', /makeRenderer\\(host,'pawn3d'\\)/.test(html)],
-            ['real Three.js board renderer', /makeRenderer\\(host,'board3d'\\)/.test(html)],
-            ['Three.js module', /three@0\\.160\\.0/.test(html)],
-            ['Supabase browser integration', /createClient\\(authConfig\\.supabaseUrl,authConfig\\.supabaseAnonKey/.test(html)],
-            ['OAuth callback handling', /readOAuthError\\(\\)/.test(html)],
+            ['single HTML style block', count('<style>') === 1 && count('</style>') === 1],
+            ['Google sign-in button', html.includes('data-provider="google"')],
+            ['GitHub sign-in button', html.includes('data-provider="github"')],
+            ['only Google and GitHub providers', count('data-provider="') === 2],
+            ['single 3D pawn host', count('class="pawn-wrap"') === 1],
+            ['single 3D board host', count('class="board-3d-stage"') === 1],
+            ['real Three.js pawn renderer', html.includes("makeRenderer(host,'pawn3d')")],
+            ['real Three.js board renderer', html.includes("makeRenderer(host,'board3d')")],
+            ['Three.js module', html.includes('three@0.160.0')],
+            ['Supabase browser integration', html.includes('createClient(authConfig.supabaseUrl,authConfig.supabaseAnonKey')],
+            ['OAuth callback handling', html.includes('readOAuthError()')],
             ['no guest access', !/Continue as guest|guestEnter|guest:false/i.test(html)],
-            ['GitHub project CTA', /class="btn btn-primary github-cta"/.test(html) && /View on GitHub/.test(html)],
-            ['wood and porcelain palette', /--coffee-deep:#412b1f/.test(html)],
-            ['3D pawn animation', /pawn-stage-float|pawn-turn/.test(html)]
+            ['GitHub project CTA', html.includes('class="btn btn-primary github-cta"') && html.includes('View on GitHub')],
+            ['wood and porcelain palette', html.includes('--coffee-deep:#412b1f')],
+            ['3D pawn animation', html.includes('pawn-stage-float') || html.includes('pawn-turn')]
           ];
           for (const [label, passed] of required) {
             if (!passed) throw new Error('Missing or invalid: ' + label);
           }
-          const styleStart = html.indexOf('<style>');
           const styleEnd = html.indexOf('</style>');
-          if (html.indexOf('48%,transparent 72%)} .pawn-wrap') >= 0 &&
-              html.indexOf('48%,transparent 72%)} .pawn-wrap') > styleEnd) {
-            throw new Error('A CSS fragment is leaking outside the style block');
-          }
+          const cssFragment = html.indexOf('48%,transparent 72%)} .pawn-wrap');
+          if (cssFragment >= 0 && cssFragment > styleEnd) throw new Error('A CSS fragment is outside the style block');
           console.log('OpenChess interface checks passed: Google/GitHub only, one pawn scene, one board scene.');
           NODE
           node --input-type=module --check < auth-config.js
