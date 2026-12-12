@@ -1,6 +1,6 @@
 # Supabase setup
 
-OpenChess uses Supabase Auth for email/password accounts and OAuth providers. The browser integration is in place; this guide connects it to your own Supabase project.
+OpenChess uses Supabase Auth for email/password accounts and OAuth providers. The browser integration is configured for the OpenChess Supabase project; this guide completes provider setup and verifies sign-in.
 
 ## 1. Add the public project settings
 
@@ -9,12 +9,7 @@ In Supabase, open **Project Settings → API** and copy:
 - **Project URL**
 - **anon / public (publishable) key**
 
-Add these as **GitHub Actions repository variables** under **Settings → Secrets and variables → Actions → Variables**:
-
-- `SUPABASE_URL`
-- `SUPABASE_ANON_KEY`
-
-The Pages workflow writes them into the browser's `auth-config.js` at build time. The anon/publishable key is public browser configuration; never use a `service_role` key.
+The supplied project URL and public publishable key are already in the root `auth-config.js`. You do not need to add GitHub variables for the current deployment. If you later want to override them at build time, add `SUPABASE_URL` and `SUPABASE_ANON_KEY` under **Settings → Secrets and variables → Actions → Variables**. The publishable key is public browser configuration; never use a `service_role` key.
 
 For local development, you can also put both in the root `auth-config.js` file:
 
@@ -53,7 +48,7 @@ For each provider:
 
 1. Create an OAuth application in that provider's developer console.
 2. Copy the provider's client ID and client secret into that provider's Supabase settings.
-3. Add the Supabase callback URL shown on that provider's settings page to the provider's allowed callback/redirect URLs.
+3. Add this Supabase callback URL to the provider's allowed callback/redirect URLs: `https://beuxiqvrfgvbxxefuadr.supabase.co/auth/v1/callback`.
 4. Save and enable the provider.
 
 Provider credentials belong in the Supabase dashboard, never in this GitHub repository or browser JavaScript.
@@ -70,4 +65,4 @@ After adding the repository variables, run **Actions → Deploy OpenChess to Git
 
 ## Current connection state
 
-The application code, browser client, profile schema, and provider buttons are prepared. The project-specific URL/key and OAuth credentials are not available in this repository yet, so real Supabase sign-in cannot complete until those values are entered.
+The browser client is configured with the supplied project URL and publishable key, and the profile schema is ready. Real OAuth sign-in still depends on enabling each provider and entering its OAuth client ID/secret in Supabase, then registering the Supabase callback URL in that provider's developer console.
