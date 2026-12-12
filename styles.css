@@ -481,3 +481,32 @@ body{background:#f5eee7;color:#382a22}
 .board-3d-stage canvas#board3d{display:block;width:100%;height:100%}
 @media(max-width:720px){.pawn-wrap{height:330px}.board-3d-stage{height:290px}}
 @media(prefers-reduced-motion:reduce){.pawn-wrap{animation:none!important}}
+
+
+/* Claymorphism theme switch + sculpted navigation marks */
+.theme-toggle{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;padding:0;border:0;border-radius:19px;cursor:pointer;background:linear-gradient(145deg,#fffaf2,#e8d9c9);box-shadow:8px 8px 17px rgba(99,69,47,.15),-7px -7px 16px rgba(255,255,255,.9),inset 1px 1px 2px rgba(255,255,255,.95);transition:transform .25s,box-shadow .25s,background .35s}
+.theme-toggle:hover{transform:translateY(-2px) rotate(-4deg);box-shadow:10px 12px 22px rgba(99,69,47,.19),-7px -7px 16px rgba(255,255,255,.95),inset 1px 1px 2px #fff}
+.theme-toggle:active{transform:translateY(1px) scale(.96)}
+.theme-orb{width:39px;height:39px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#f7d995,#e7ad58);box-shadow:inset 2px 2px 4px rgba(255,255,255,.7),inset -3px -4px 7px rgba(143,88,35,.2),0 4px 8px rgba(117,77,37,.15);transition:background .35s,transform .5s}
+.theme-orb svg{grid-area:1/1;width:27px;height:27px;overflow:visible;transition:opacity .3s,transform .5s}
+.theme-sun{fill:#fff4d5;stroke:#fff4d5;stroke-width:3.3;stroke-linecap:round}
+.theme-moon{fill:#f4eee6;stroke:#f4eee6;stroke-width:1.2;opacity:0;transform:rotate(-35deg) scale(.55)}
+.theme-moon .moon-star{fill:#f6d48e;stroke:none}
+html[data-theme=dark] .theme-toggle{background:linear-gradient(145deg,#373b48,#242833);box-shadow:8px 8px 17px rgba(9,11,17,.42),-6px -6px 15px rgba(100,108,128,.12),inset 1px 1px 2px rgba(255,255,255,.08)}
+html[data-theme=dark] .theme-orb{background:linear-gradient(145deg,#7888b2,#414e72);box-shadow:inset 2px 2px 4px rgba(255,255,255,.3),inset -3px -4px 7px rgba(10,16,34,.4),0 4px 9px rgba(0,0,0,.28);transform:rotate(-10deg)}
+html[data-theme=dark] .theme-sun{opacity:0;transform:rotate(90deg) scale(.5)}
+html[data-theme=dark] .theme-moon{opacity:1;transform:rotate(0) scale(1)}
+.side-icon,.pc-icon,.feature-icon{position:relative;isolation:isolate}
+.side-icon{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#fffaf3,#e4d2bf);box-shadow:5px 5px 10px rgba(93,65,45,.13),-4px -4px 10px rgba(255,255,255,.82),inset 1px 1px 2px #fff;display:grid;place-items:center;transition:transform .22s,box-shadow .22s}
+.side-link:hover .side-icon{transform:translateY(-2px) rotate(-3deg);box-shadow:7px 8px 14px rgba(93,65,45,.17),-4px -4px 10px rgba(255,255,255,.9),inset 1px 1px 2px #fff}
+.side-icon svg{width:22px;height:22px;stroke:#79563e;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
+.side-link.active .side-icon{background:linear-gradient(145deg,#e9cba8,#c69b73);box-shadow:inset 2px 2px 4px rgba(255,255,255,.55),inset -3px -3px 6px rgba(92,56,32,.14),0 5px 12px rgba(104,70,45,.13)}
+.side-link.active .side-icon svg{stroke:#593923}
+.pc-icon{width:58px;height:58px;border-radius:19px;background:linear-gradient(145deg,#fffaf3,#e5d0ba);box-shadow:7px 7px 14px rgba(93,65,45,.13),-6px -6px 13px rgba(255,255,255,.9),inset 1px 1px 2px #fff}
+.pc-icon svg{width:28px;height:28px;stroke:#79563e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 1px 0 rgba(255,255,255,.85))}
+.play-card:hover .pc-icon{transform:translateY(-3px) rotate(-4deg);box-shadow:9px 11px 18px rgba(93,65,45,.18),-6px -6px 13px #fff,inset 1px 1px 2px #fff}
+html[data-theme=dark] .side-icon,html[data-theme=dark] .pc-icon{background:linear-gradient(145deg,#3c3b3a,#25282d);box-shadow:6px 6px 13px rgba(0,0,0,.34),-5px -5px 12px rgba(255,255,255,.035),inset 1px 1px 2px rgba(255,255,255,.07)}
+html[data-theme=dark] .side-icon svg,html[data-theme=dark] .pc-icon svg{stroke:#e1bd91}
+html[data-theme=dark] .side-link.active .side-icon{background:linear-gradient(145deg,#8b694d,#5a4030)}
+html[data-theme=dark] .theme-toggle:focus-visible{outline:3px solid #b88b61;outline-offset:4px}
+@media(max-width:720px){.theme-toggle{width:46px;height:46px;flex-basis:46px;border-radius:16px}.theme-orb{width:34px;height:34px;border-radius:12px}.theme-orb svg{width:24px;height:24px}}
