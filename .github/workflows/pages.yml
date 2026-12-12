@@ -16,6 +16,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Configure Supabase browser settings
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { writeFileSync } from 'node:fs';
+          const supabaseUrl = (process.env.SUPABASE_URL || '').trim();
+          const supabaseAnonKey = (process.env.SUPABASE_ANON_KEY || '').trim();
+          writeFileSync('auth-config.js', [
+            '// Generated for the GitHub Pages build. Public browser settings only.',
+            'const authConfig = ' + JSON.stringify({ supabaseUrl, supabaseAnonKey }, null, 2) + ';',
+            'export default authConfig;',
+            ''
+          ].join('\n'));
+          if (supabaseUrl && supabaseAnonKey) {
+            console.log('Supabase browser configuration found.');
+          } else {
+            console.log('Supabase Actions variables are not set; guest mode remains available.');
+          }
+          NODE
       - name: Validate browser JavaScript
         run: |
           node --input-type=module <<'NODE'
@@ -36,6 +57,10 @@ jobs:
             ['English document language', /<html lang="en">/],
             ['Cursor Reveal layer', /class="cursor-reveal"/],
             ['Night mode controls', /data-theme-toggle/],
+            ['Authenticated Liquid Glass workspace', /Unified authenticated workspace/],
+            ['Post-login theme control', /id="app"[\s\S]*?data-theme-toggle/],
+            ['SVG navigation icons', /class="side-icon" aria-hidden="true"><svg/],
+            ['3D pawn sculpture', /aria-label="Three-dimensional chess pawn"/],
             ['Supabase browser integration', /createClient\(authConfig\.supabaseUrl,authConfig\.supabaseAnonKey\)/]
           ];
           for (const [label, pattern] of required) {
