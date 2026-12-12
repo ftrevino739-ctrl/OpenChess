@@ -34,7 +34,7 @@ jobs:
           if (supabaseUrl && supabaseAnonKey) {
             console.log('Supabase browser configuration found.');
           } else {
-            console.log('Supabase Actions variables are not set; guest mode remains available.');
+            console.log('Supabase Actions variables are not set; account sign-in is disabled until both are supplied.');
           }
           NODE
       - name: Validate browser JavaScript
@@ -60,11 +60,16 @@ jobs:
             ['Authenticated Liquid Glass workspace', /Unified authenticated workspace/],
             ['Post-login theme control', /id="app"[\s\S]*?data-theme-toggle/],
             ['SVG navigation icons', /class="side-icon" aria-hidden="true"><svg/],
-            ['3D pawn sculpture', /aria-label="Three-dimensional chess pawn"/],
+            ['Sculpted 3D hero pawn', /aria-label="Three-dimensional sculpted chess pawn"/],
+            ['3D chessboard in the about section', /class="board-3d-stage"[\s\S]*?class="mini-board"/],
+            ['Coffee and porcelain color palette', /--coffee-deep:#412b1f/],
+            ['Guest access removed', !/Continue as guest|guestEnter|guest:false/i.test(html)],
+            ['GitHub call to action', /View on GitHub/],
+            ['OpenChess description', /free, open-source chess game you can play right in your browser/],
             ['Supabase browser integration', /createClient\(authConfig\.supabaseUrl,authConfig\.supabaseAnonKey\)/]
           ];
           for (const [label, pattern] of required) {
-            if (!pattern.test(html)) throw new Error('Missing: ' + label);
+            if (pattern instanceof RegExp ? !pattern.test(html) : !pattern) throw new Error('Missing: ' + label);
           }
           const pawn = html.match(/class="pawn pawn-center"/g) || [];
           if (pawn.length !== 1 || !/keyframes pawn-turn/.test(html)) throw new Error('The hero must contain one rotating 3D pawn');
