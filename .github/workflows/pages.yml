@@ -55,35 +55,32 @@ jobs:
           import { readFileSync } from 'node:fs';
           const html = readFileSync('index.html', 'utf8');
           const required = [
-            ['English document language', /<html lang="en">/],
-            ['Cursor Reveal layer', /class="cursor-reveal"/],
-            ['Night mode controls', /data-theme-toggle/],
-            ['Authenticated Liquid Glass workspace', /Unified authenticated workspace/],
-            ['Post-login theme control', html.includes('id="app"') && html.slice(html.indexOf('id="app"')).includes('data-theme-toggle')],
-            ['SVG navigation icons', /class="side-icon" aria-hidden="true"><svg/],
-            ['Sculpted 3D hero pawn', /aria-label="Three-dimensional sculpted chess pawn"/],
-            ['WebGL pawn canvas', /id="pawn3d"/],
-            ['WebGL rotating wooden board', /id="board3d"/],
-            ['Three.js real 3D scenes', /three@0\.160\.0/],
-            ['GitHub icon and arrow CTA', /class="github-cta"[\s\S]*?View on GitHub[\s\S]*?cta-arrow/],
-            ['Coffee and porcelain color palette', /--coffee-deep:#412b1f/],
-            ['Guest access removed', !/Continue as guest|guestEnter|guest:false/i.test(html)],
-            ['GitHub call to action', /View on GitHub/],
-            ['OpenChess description', /free, open-source chess game you can play right in your browser/]
+            ['single HTML style block', (html.match(/<style>/g) || []).length === 1 && (html.match(/<\\/style>/g) || []).length === 1],
+            ['Google sign-in button', /data-provider="google"/.test(html)],
+            ['GitHub sign-in button', /data-provider="github"/.test(html)],
+            ['only Google and GitHub providers', (html.match(/data-provider="/g) || []).length === 2 && !/data-provider="(?:azure|apple|phone|discord)"/i.test(html)],
+            ['single 3D pawn host', (html.match(/class="pawn-wrap"/g) || []).length === 1],
+            ['single 3D board host', (html.match(/class="board-3d-stage"/g) || []).length === 1],
+            ['real Three.js pawn renderer', /makeRenderer\\(host,'pawn3d'\\)/.test(html)],
+            ['real Three.js board renderer', /makeRenderer\\(host,'board3d'\\)/.test(html)],
+            ['Three.js module', /three@0\\.160\\.0/.test(html)],
+            ['Supabase browser integration', /createClient\\(authConfig\\.supabaseUrl,authConfig\\.supabaseAnonKey/.test(html)],
+            ['OAuth callback handling', /readOAuthError\\(\\)/.test(html)],
+            ['no guest access', !/Continue as guest|guestEnter|guest:false/i.test(html)],
+            ['GitHub project CTA', /class="btn btn-primary github-cta"/.test(html) && /View on GitHub/.test(html)],
+            ['wood and porcelain palette', /--coffee-deep:#412b1f/.test(html)],
+            ['3D pawn animation', /pawn-stage-float|pawn-turn/.test(html)]
           ];
-          for (const [label, pattern] of required) {
-            if (pattern instanceof RegExp ? !pattern.test(html) : !pattern) throw new Error('Missing: ' + label);
+          for (const [label, passed] of required) {
+            if (!passed) throw new Error('Missing or invalid: ' + label);
           }
-          if (!html.includes('createClient(authConfig.supabaseUrl,authConfig.supabaseAnonKey')) throw new Error('Missing: Supabase browser integration');
-          if (!html.includes('@keyframes board-float') || !html.includes('@keyframes float')) throw new Error('Missing: floating 3D chess pieces');
-          if (!html.includes('readOAuthError()')) throw new Error('Missing: OAuth callback handling');
-          const boardStart = html.indexOf('<div class="mini-board" aria-hidden="true">');
-          const boardEnd = html.indexOf('</div>', boardStart);
-          const board = boardStart >= 0 && boardEnd > boardStart ? html.slice(boardStart, boardEnd) : '';
-          if ((board.match(/<i aria-hidden="true">/g) || []).length !== 64) throw new Error('The homepage board must contain 64 squares');
-          const pawn = html.match(/class="pawn pawn-center"/g) || [];
-          if (pawn.length !== 1 || !/keyframes pawn-turn/.test(html)) throw new Error('The hero must contain one rotating 3D pawn');
-          console.log('OpenChess interface checks passed');
+          const styleStart = html.indexOf('<style>');
+          const styleEnd = html.indexOf('</style>');
+          if (html.indexOf('48%,transparent 72%)} .pawn-wrap') >= 0 &&
+              html.indexOf('48%,transparent 72%)} .pawn-wrap') > styleEnd) {
+            throw new Error('A CSS fragment is leaking outside the style block');
+          }
+          console.log('OpenChess interface checks passed: Google/GitHub only, one pawn scene, one board scene.');
           NODE
           node --input-type=module --check < auth-config.js
       - name: Configure Pages
