@@ -41,8 +41,8 @@ jobs:
           for (const [label, pattern] of required) {
             if (!pattern.test(html)) throw new Error('Missing: ' + label);
           }
-          const pawns = html.match(/class="pawn pawn-(?:left|center|right)"/g) || [];
-          if (pawns.length !== 3) throw new Error('The hero must contain exactly three animated pawns');
+          const pawn = html.match(/class="pawn pawn-center"/g) || [];
+          if (pawn.length !== 1 || !/keyframes pawn-turn/.test(html)) throw new Error('The hero must contain one rotating 3D pawn');
           console.log('OpenChess interface checks passed');
           NODE
           node --input-type=module --check < auth-config.js
