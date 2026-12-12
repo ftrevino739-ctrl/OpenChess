@@ -4,13 +4,13 @@ OpenChess is an open-source chess project with a responsive browser interface.
 
 ## Features
 
-- A rotating 3D chess pawn, cursor-following reveal, and a Liquid Glass visual system.
+- A sculpted 3D chess pawn, a 3D chessboard illustration, cursor reveal, and a warm coffee-and-porcelain Liquid Glass design.
 - Persistent light and night themes.
-- English interface, guest access, and Supabase email/OAuth integration.
+- English interface with Supabase email and OAuth account support.
 - Google, Apple, Microsoft, GitHub, and Discord sign-in buttons.
 - Chessboard, legal moves, move history, and a local computer opponent.
 - Difficulty selection and grandmaster-inspired local bot profiles with reference ratings.
-- Private peer-to-peer rooms without a rating.
+- Private peer-to-peer rooms so friends can play together.
 - Bullet, blitz, and rapid time controls.
 
 ## Run locally
