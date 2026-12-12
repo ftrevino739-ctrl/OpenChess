@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=20261212-5">
+<link rel="stylesheet" href="./styles.css?v=20261212-6">
 
 </head>
 <body>
-<div class="cursor-reveal" id="cursorReveal" aria-hidden="true"></div>
+
 <div id="landing">
-<header class="topbar"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5.5a8 8 0 0 0-8 8c0 3.2 1.9 5.9 4.6 7.2L17 27h14l-3.6-6.3A8 8 0 0 0 24 5.5Z" fill="currentColor"/><path d="M17 29h14l3.2 7H13.8l3.2-7ZM12 39h24v3H12z" fill="currentColor"/></svg></span>OpenChess</a><nav class="top-links"><a href="#features">Features</a><a href="#about">About</a><a href="https://github.com/ftrevino739-ctrl/OpenChess" target="_blank" rel="noreferrer">GitHub</a></nav><div class="top-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to night mode" aria-pressed="false"><span class="theme-orb" aria-hidden="true"><svg class="theme-sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9"/><g><path d="M24 3v7M24 38v7M3 24h7M38 24h7M9.15 9.15l4.95 4.95M33.9 33.9l4.95 4.95M38.85 9.15l-4.95 4.95M14.1 33.9l-4.95 4.95"/></g></svg><svg class="theme-moon" viewBox="0 0 48 48"><path d="M35.8 30.2A17 17 0 0 1 17.8 12.1 17.5 17.5 0 1 0 35.8 30.2Z"/><path class="moon-star" d="m34 7 1.6 3.4L39 12l-3.4 1.6L34 17l-1.6-3.4L29 12l3.4-1.6Z"/></svg></span></button><a class="btn btn-soft" href="#account">Sign in</a><a class="btn btn-primary" href="#account">Create account</a></div></header>
+<header class="topbar"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5.5a8 8 0 0 0-8 8c0 3.2 1.9 5.9 4.6 7.2L17 27h14l-3.6-6.3A8 8 0 0 0 24 5.5Z" fill="currentColor"/><path d="M17 29h14l3.2 7H13.8l3.2-7ZM12 39h24v3H12z" fill="currentColor"/></svg></span>OpenChess</a><nav class="top-links"><a href="#features">Features</a><a href="#about">About</a><a href="https://github.com/ftrevino739-ctrl/OpenChess" target="_blank" rel="noreferrer">GitHub</a></nav><div class="top-actions"><button class="theme-switch" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-switch-track"><svg class="switch-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 1.8v2.1M12 20.1v2.1M1.8 12h2.1M20.1 12h2.1M4.8 4.8l1.5 1.5m11.4 11.4 1.5 1.5m0-14.4-1.5 1.5M6.3 17.7l-1.5 1.5"/></svg><svg class="switch-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 15.3A8.2 8.2 0 0 1 8.7 4.5 8.8 8.8 0 1 0 19.5 15.3Z"/></svg><span class="theme-switch-thumb"></span></span></button><a class="btn btn-soft" href="#account">Sign in</a><a class="btn btn-primary" href="#account">Create account</a></div></header>
 <section class="hero"><div class="hero-copy"><div class="eyebrow"><i></i> OPEN-SOURCE CHESS</div><h1>Open chess.<br><span>Better together.</span></h1><p>OpenChess is a free, open-source chess game you can play right in your browser. Challenge friends in private rooms, practice against the computer, and help make the game better with the community.</p><div class="hero-buttons"><a class="btn btn-primary" href="#account">Play OpenChess</a><a class="btn btn-soft" href="#features">Explore features</a></div></div>
 <div class="hero-stage"><div class="stage-glow"></div><div class="ring"></div><div class="ring r2"></div><div class="pawn-wrap" aria-label="Animated three-dimensional wooden chess pawn"></div><div class="stage-chip chip-one"><b>One move at a time</b>Your board is waiting</div><div class="stage-chip chip-two"><b>Open by design</b>Built in the open</div></div></section>
 <section class="auth-section" id="account"><div class="auth-layout"><div class="auth-intro reveal"><div class="eyebrow"><i></i> YOUR CHESS SPACE</div><h2>Your next game starts here.</h2><p>Sign in to save your profile, play with friends in private rooms, and return to your games whenever you like.</p></div>
@@ -25,25 +25,24 @@
 </div><div class="or">OR USE EMAIL</div>
 <form class="form" id="authForm"><input class="input hidden" id="authUsername" maxlength="20" placeholder="Username" autocomplete="nickname"><input class="input" id="authEmail" type="email" placeholder="Email address" autocomplete="email" required><input class="input" id="authPassword" type="password" minlength="6" placeholder="Password" autocomplete="current-password" required><button class="btn btn-primary" id="authSubmit" type="submit">Create account</button></form><div class="auth-status" id="authStatus" aria-live="polite"></div></div></div></section>
 <section class="section" id="features"><div class="section-inner"><div class="section-heading reveal"><div class="eyebrow"><i></i> MADE FOR THE BOARD</div><h2>A good game keeps you coming back.</h2><p>Play at your own pace, choose your challenge, and give every move a purpose.</p></div><div class="feature-grid">
-<article class="feature-card reveal"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3.3"/><path d="M8.7 10.2h6.6l1.3 7H7.4l1.3-7ZM6 20h12M8 17.2l-2 2.8m10-2.8 2 2.8"/></svg></div><h3>Play online</h3><p>Open a private table, invite a friend, and enjoy a live match with your own room code.</p></article>
-<article class="feature-card reveal"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Practice & improve</h3><p>Train at your pace, choose your opponent’s strength, and turn every match into progress.</p></article>
-<article class="feature-card reveal"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></div><h3>Your chess profile</h3><p>Keep your player identity close and return to your chess space whenever you want.</p></article>
-<article class="feature-card reveal"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.4 2"/></svg></div><h3>Time controls</h3><p>From fast bullet games to thoughtful rapid matches, choose the rhythm that feels right.</p></article>
-<article class="feature-card reveal"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></div><h3>Every screen</h3><p>A refined, responsive experience that feels at home on desktop, tablet, and mobile.</p></article>
-<article class="feature-card reveal"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 9-8 9-8-9 8-9Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div><h3>Open source</h3><p>Built in the open. Explore the code, report an issue, and help shape the future of OpenChess.</p></article>
+<article class="feature-card reveal"><div class="feature-icon feature-icon-1" role="img" aria-label="Play online"></div><h3>Play online</h3><p>Open a private table, invite a friend, and enjoy a live match with your own room code.</p></article>
+<article class="feature-card reveal"><div class="feature-icon feature-icon-2" role="img" aria-label="Practice and improve"></div><h3>Practice & improve</h3><p>Train at your pace, choose your opponent’s strength, and turn every match into progress.</p></article>
+<article class="feature-card reveal"><div class="feature-icon feature-icon-3" role="img" aria-label="Player profile"></div><h3>Your chess profile</h3><p>Keep your player identity close and return to your chess space whenever you want.</p></article>
+<article class="feature-card reveal"><div class="feature-icon feature-icon-4" role="img" aria-label="Time controls"></div><h3>Time controls</h3><p>From fast bullet games to thoughtful rapid matches, choose the rhythm that feels right.</p></article>
+<article class="feature-card reveal"><div class="feature-icon feature-icon-5" role="img" aria-label="Responsive screens"></div><h3>Every screen</h3><p>A refined, responsive experience that feels at home on desktop, tablet, and mobile.</p></article>
+<article class="feature-card reveal"><div class="feature-icon feature-icon-6" role="img" aria-label="Open source"></div><h3>Open source</h3><p>Built in the open. Explore the code, report an issue, and help shape the future of OpenChess.</p></article>
 </div></div></section>
 <section class="section about" id="about"><div class="section-inner about-grid"><div class="about-art reveal"><div class="board-3d-stage" role="img" aria-label="A three-dimensional wooden chessboard with carved pawns"></div></div><div class="about-copy reveal"><div class="eyebrow"><i></i> ABOUT OPENCHESS</div><h2>Crafted for the game. Open to everyone.</h2><p>OpenChess brings the warmth of a classic wooden chess set into a modern, welcoming space. The project stays open: inspect the source, share ideas, report issues, and help make every move better.</p><div class="about-points"><div class="about-point"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span> Play friends in private rooms</div><div class="about-point"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span> Practice against the computer</div><div class="about-point"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span> Free and open source</div></div><a class="btn btn-primary github-cta" style="display:inline-flex;margin-top:26px" href="https://github.com/ftrevino739-ctrl/OpenChess" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.5 3.34 1.77.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.43-2.2 1.15-2.97-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.13a10.6 10.6 0 0 1 5.55 0c2.11-1.43 3.05-1.13 3.05-1.13.61 1.53.23 2.67.11 2.95.72.77 1.15 1.76 1.15 2.97 0 4.27-2.6 5.22-5.08 5.5.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/></svg><span>View on GitHub</span><svg class="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div></div></section>
-<footer class="footer"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5.5a8 8 0 0 0-8 8c0 3.2 1.9 5.9 4.6 7.2L17 27h14l-3.6-6.3A8 8 0 0 0 24 5.5Z" fill="currentColor"/><path d="M17 29h14l3.2 7H13.8l3.2-7ZM12 39h24v3H12z" fill="currentColor"/></svg></span>OpenChess</a><span>One more game.</span><span>© OpenChess</span></footer>
+<footer class="footer"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5.5a8 8 0 0 0-8 8c0 3.2 1.9 5.9 4.6 7.2L17 27h14l-3.6-6.3A8 8 0 0 0 24 5.5Z" fill="currentColor"/><path d="M17 29h14l3.2 7H13.8l3.2-7ZM12 39h24v3H12z" fill="currentColor"/></svg></span>OpenChess</a><span>© OpenChess</span></footer>
 </div>
 <div id="app" class="hidden">
-<header class="appbar"><a class="brand" href="#" id="homeLink"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5.5a8 8 0 0 0-8 8c0 3.2 1.9 5.9 4.6 7.2L17 27h14l-3.6-6.3A8 8 0 0 0 24 5.5Z" fill="currentColor"/><path d="M17 29h14l3.2 7H13.8l3.2-7ZM12 39h24v3H12z" fill="currentColor"/></svg></span>OpenChess</a><div style="display:flex;align-items:center;gap:12px"><span id="appUser" style="font-size:12px;color:#697568"></span><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to night mode" aria-pressed="false"><span class="theme-orb" aria-hidden="true"><svg class="theme-sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9"/><g><path d="M24 3v7M24 38v7M3 24h7M38 24h7M9.15 9.15l4.95 4.95M33.9 33.9l4.95 4.95M38.85 9.15l-4.95 4.95M14.1 33.9l-4.95 4.95"/></g></svg><svg class="theme-moon" viewBox="0 0 48 48"><path d="M35.8 30.2A17 17 0 0 1 17.8 12.1 17.5 17.5 0 1 0 35.8 30.2Z"/><path class="moon-star" d="m34 7 1.6 3.4L39 12l-3.4 1.6L34 17l-1.6-3.4L29 12l3.4-1.6Z"/></svg></span></button><button class="btn btn-soft" id="exitApp">Sign out</button></div></header>
-<div class="app-main"><aside class="sidebar"><div class="side-label">MENU</div><button class="side-link active" data-view="play"><span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/></svg></span><span class="side-text">Play</span></button><button class="side-link" data-view="train"><span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><span class="side-text">Practice</span></button><button class="side-link" data-view="online"><span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.8 19c.5-3.2 2.2-4.8 5.2-4.8s4.8 1.6 5.2 4.8M14 15c3.8-.8 6.1.6 6.8 4"/></svg></span><span class="side-text">Online</span></button><button class="side-link" data-view="bots"><span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 14 8l4.5.7-3.2 3.2.8 4.6-4.1-2.2-4.1 2.2.8-4.6-3.2-3.2L11 8l1-4.5Z"/><path d="M7 19.5h10"/></svg></span><span class="side-text">Master bots</span></button><div class="side-spacer"></div><div class="side-user"><span class="user-avatar" id="sideAvatar">P</span><span class="user-name" id="sideName">Player</span></div></aside>
+<header class="appbar"><a class="brand" href="#" id="homeLink"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5.5a8 8 0 0 0-8 8c0 3.2 1.9 5.9 4.6 7.2L17 27h14l-3.6-6.3A8 8 0 0 0 24 5.5Z" fill="currentColor"/><path d="M17 29h14l3.2 7H13.8l3.2-7ZM12 39h24v3H12z" fill="currentColor"/></svg></span>OpenChess</a><div style="display:flex;align-items:center;gap:12px"><span id="appUser" style="font-size:12px;color:#697568"></span><button class="theme-switch" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-switch-track"><svg class="switch-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 1.8v2.1M12 20.1v2.1M1.8 12h2.1M20.1 12h2.1M4.8 4.8l1.5 1.5m11.4 11.4 1.5 1.5m0-14.4-1.5 1.5M6.3 17.7l-1.5 1.5"/></svg><svg class="switch-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 15.3A8.2 8.2 0 0 1 8.7 4.5 8.8 8.8 0 1 0 19.5 15.3Z"/></svg><span class="theme-switch-thumb"></span></span></button><button class="btn btn-soft" id="exitApp">Sign out</button></div></header>
+<div class="app-main"><aside class="sidebar"><div class="side-label">PLAY</div><button class="side-link active" data-view="play" aria-current="page"><span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4zM8 5.5v13M16 5.5v13M4 10h16M4 14h16"/></svg></span><span class="side-text">Play</span></button><div class="side-spacer"></div><div class="side-user"><span class="user-avatar" id="sideAvatar">P</span><span class="user-name" id="sideName">Player</span></div></aside>
 <main class="app-content">
-<div id="playView"><div class="app-heading"><div><h1>What would you like to play?</h1><p>Choose your next game.</p></div></div><div class="play-grid">
-<button class="play-card" data-mode="casual"><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span><div class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M8.8 10h6.4l1.2 7H7.6l1.2-7ZM6 20h12"/></svg></div><h3>Casual online</h3><p>Play a friendly match with another person.</p></button>
-<button class="play-card" data-mode="rated"><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span><div class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h3v3h6V4h3v6H6V4ZM8 10h8l1 8H7l1-8ZM5 21h14"/></svg></div><h3>Rated online</h3><p>Competitive matches and rating progress.</p></button>
-<button class="play-card" data-mode="computer"><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span><div class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 19h13l-1-7-4-5-7 1-2 6 3 2-2 3Z"/><path d="m9 8 1.5-4 5 2M7 15h5"/></svg></div><h3>Play the computer</h3><p>Set the difficulty and start a game.</p></button>
-<button class="play-card" data-mode="masters"><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span><div class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 8 4 3 4-6 4 6 4-3-2 9H6L4 8ZM6 20h12"/></svg></div><h3>Master profiles</h3><p>Play local opponents inspired by great players.</p></button>
+<div id="playView"><div class="app-heading"><div><h1>What would you like to play?</h1><p>Choose your next game.</p></div></div><div class="play-grid play-grid-primary">
+<button class="play-card" data-mode="practice" aria-label="Practice"><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span><div class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5"/><path d="M12 7v5l3.5 2M16 3.5h4.5V8"/></svg></div><h3>Practice</h3><p>Improve your game against a computer opponent. Choose your level and time control.</p></button>
+<button class="play-card" data-mode="online" aria-label="Online"><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span><div class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.8 19c.5-3.2 2.2-4.8 5.2-4.8s4.8 1.6 5.2 4.8M14 15c3.8-.8 6.1.6 6.8 4"/></svg></div><h3>Online</h3><p>Create a private table, share your room code and play a live match with a friend.</p></button>
+<button class="play-card" data-mode="bots" aria-label="Master bots"><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span><div class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2.8 2.6 5.3 5.9.9-4.2 4.1 1 5.9-5.3-2.8-5.3 2.8 1-5.9-4.2-4.1 5.9-.9L12 2.8Z"/></svg></div><h3>Master bots</h3><p>Challenge carefully selected opponents inspired by the strongest players in chess.</p></button>
 </div><div class="setup-panel hidden" id="setupPanel"></div></div>
 <div id="gameView" class="hidden"><div class="app-heading"><div><h1 id="gameTitle">Game</h1><p id="gameSubtitle">The board is ready.</p></div><button class="btn btn-soft" id="backToPlay">← Back</button></div><div class="game-layout"><section class="game-main"><div class="playerbar"><div class="user-avatar chess-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M8.8 10h6.4l1.2 7H7.6l1.2-7ZM6 20h12"/></svg></div><div><b id="opponentName" style="font-size:12px">Computer</b><div id="opponentMeta" style="font-size:10px;color:#8a9388">Black</div></div><div class="timer" id="blackClock">10:00</div></div><div id="board" class="board" aria-label="Chessboard"></div><div class="playerbar" style="margin-top:8px;margin-bottom:0"><div class="user-avatar" id="playerAvatar">P</div><div><b id="playerName" style="font-size:12px">Player</b><div style="font-size:10px;color:#8a9388">White · You</div></div><div class="timer active" id="whiteClock">10:00</div></div></section><aside class="game-aside"><div class="game-panel"><h3>Moves</h3><div class="move-list" id="moveList">No moves yet</div></div><div class="game-panel"><h3>Game</h3><div class="game-actions"><button id="undo">Undo</button><button id="flip">Flip board</button><button id="resign">Resign</button></div><div class="game-status" id="gameStatus">Your turn</div></div><div class="game-panel hidden" id="roomPanel"><h3>Private room</h3><button class="btn btn-primary" id="createRoom" style="width:100%">Create room</button><div class="online-fields"><input id="roomCode" placeholder="Room code"><button class="btn btn-soft" id="joinRoom">Join</button></div><div class="game-status" id="onlineStatus">Share the room code to play.</div></div></aside></div></div>
 </main></div></div>
@@ -56,22 +55,20 @@ const $=id=>document.getElementById(id);
 function setTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem('openchess:theme',theme);document.querySelectorAll('[data-theme-toggle]').forEach(button=>{button.setAttribute('aria-label',theme==='dark'?'Switch to daylight mode':'Switch to night mode');button.setAttribute('title',theme==='dark'?'Switch to daylight mode':'Switch to night mode');button.setAttribute('aria-pressed',String(theme==='dark'))})}
 setTheme(localStorage.getItem('openchess:theme')==='dark'?'dark':'light');
 document.querySelectorAll('[data-theme-toggle]').forEach(button=>button.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')));
-window.addEventListener('pointermove',event=>{document.documentElement.style.setProperty('--cursor-x',event.clientX+'px');document.documentElement.style.setProperty('--cursor-y',event.clientY+'px')},{passive:true});
-
 let profile={name:'Player'},supabase=null,authMode='signup',authenticated=false;
 let game=new Chess(),selected=null,legal=[],flipped=false,level=3,mode='computer',botName='Computer',botElo=1200,peer=null,conn=null,myColor='w',busy=false,clockBase=600000,increment=0,clocks={w:600000,b:600000},clockTimer=null,lastTick=0,clockRunning=false,timeoutLoser=null;
 const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
 const masters=[['Magnus Carlsen',2882,7],['Hikaru Nakamura',2816,7],['Fabiano Caruana',2803,7],['Alireza Firouzja',2785,7],['Ding Liren',2766,6],['Ian Nepomniachtchi',2795,6],['Gukesh Dommaraju',2794,6],['Wesley So',2778,6],['Anish Giri',2762,6],['Levon Aronian',2773,6],['Viswanathan Anand',2750,6],['Judit Polgár',2735,6]];
 function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2800)}
 function revealSetup(which){$('playView').classList.remove('hidden');$('gameView').classList.add('hidden');let panel=$('setupPanel');panel.classList.remove('hidden');if(which==='computer'||which==='train'){panel.innerHTML='<h3>Choose a difficulty</h3><div class="setup-row"><select class="level-select" id="levelSelect"><option value="1">Beginner · 1</option><option value="3" selected>Intermediate · 3</option><option value="5">Advanced · 5</option><option value="7">Expert · 7</option></select><select class="level-select" id="timeSelect"><option value="1">1 minute</option><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option><option value="5+3">5 + 3</option></select><button class="btn btn-primary" id="startSetup">Play</button></div>';mode='computer';$('startSetup').onclick=()=>{level=Number($('levelSelect').value);setTime($('timeSelect').value);botName='Computer';botElo=[500,900,1300,1900][[1,3,5,7].indexOf(level)]||1300;startGame('computer')}}
-else if(which==='masters'||which==='bots'){mode='masters';panel.innerHTML='<h3>Choose your opponent</h3><div class="bot-list">'+masters.map((m,i)=>'<button class="bot-choice" data-master="'+i+'"><span class="bot-face" aria-hidden="true">'+m[0].split(' ').map(n=>n[0]).join('').slice(0,2)+'</span><span><b>'+m[0]+'</b><small>Reference rating · '+m[1]+'</small></span></button>').join('')+'</div><div class="setup-row" style="margin-top:15px"><select class="level-select" id="timeSelect"><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option></select><button class="btn btn-primary" id="startMaster" disabled>Play</button></div>';let chosen=null;document.querySelectorAll('[data-master]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-master]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');chosen=masters[Number(b.dataset.master)];$('startMaster').disabled=false;$('startMaster').style.opacity='1';botName=chosen[0];botElo=chosen[1];level=chosen[2]});$('startMaster').onclick=()=>{if(!chosen)return;setTime($('timeSelect').value);startGame('masters')}}
+else if(which==='masters'||which==='bots'){mode='masters';panel.innerHTML='<h3>Choose your opponent</h3><div class="bot-list">'+masters.map((m,i)=>'<button class="bot-choice" data-master="'+i+'"><span class="bot-face" aria-hidden="true">'+m[0].split(' ').map(n=>n[0]).join('').slice(0,2)+'</span><span><b>'+m[0]+'</b><small>Reference rating · '+m[1]+'</small></span></button>').join('')+'</div><div class="setup-row" style="margin-top:15px"><select class="level-select" id="timeSelect"><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option></select><button class="btn btn-primary" id="startMaster" disabled>Play</button></div>';let chosen=null;document.querySelectorAll('[data-master]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-master]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.querySelectorAll('[data-master]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));chosen=masters[Number(b.dataset.master)];$('startMaster').disabled=false;$('startMaster').style.opacity='1';botName=chosen[0];botElo=chosen[1];level=Math.max(6,chosen[2])});$('startMaster').onclick=()=>{if(!chosen)return;setTime($('timeSelect').value);startGame('masters')}}
 else if(which==='casual'||which==='online'){mode='online';panel.innerHTML='<h3>Casual online game</h3><p style="font-size:12px;color:#838c81;line-height:1.6">Create a private room and share the code with your opponent.</p><div class="setup-row"><select class="level-select" id="timeSelect"><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option><option value="5+3">5 + 3</option></select><button class="btn btn-primary" id="startOnline">Open board</button></div>'; $('startOnline').onclick=()=>{setTime($('timeSelect').value);startGame('online')}}
 else if(which==='rated'){panel.innerHTML='<h3>Rated matchmaking</h3><p style="font-size:12px;color:#838c81;line-height:1.7">Rated play is not available yet.</p><button class="btn btn-soft" id="ratedCasual">Play casually</button>';$('ratedCasual').onclick=()=>revealSetup('casual')}
 }
 function setTime(key){let map={'1':[60000,0],'3':[180000,0],'5':[300000,0],'10':[600000,0],'15':[900000,0],'5+3':[300000,3000]};[clockBase,increment]=map[key]||map['10']}
 function appView(view){document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='play'){$('setupPanel').classList.add('hidden');$('gameView').classList.add('hidden');$('playView').classList.remove('hidden')}else revealSetup(view==='online'?'casual':view==='bots'?'masters':view==='train'?'train':view)}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>appView(b.dataset.view));
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>revealSetup(b.dataset.mode));
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-mode]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))});const target=b.dataset.mode;revealSetup(target==='practice'?'computer':target==='online'?'casual':'masters')});
 $('backToPlay').onclick=()=>{stopClock();$('gameView').classList.add('hidden');$('playView').classList.remove('hidden')};
 function startGame(which){mode=which;game=new Chess();selected=null;legal=[];timeoutLoser=null;busy=false;flipped=false;clocks={w:clockBase,b:clockBase};$('playView').classList.add('hidden');$('gameView').classList.remove('hidden');$('roomPanel').classList.toggle('hidden',which!=='online');$('gameTitle').textContent=which==='online'?'Online game':which==='masters'?'Against '+botName:'Practice';$('gameSubtitle').textContent=which==='online'?'Private match · Unrated':which==='masters'?'Opponent · Reference rating '+botElo:'Computer · Level '+level;$('opponentName').textContent=which==='masters'?botName:which==='online'?'Waiting for opponent':'Computer';$('opponentMeta').textContent=which==='masters'?'Elo '+botElo:which==='online'?'Black · Online':'Black · Level '+level;$('playerName').textContent=profile.name;$('playerAvatar').textContent=profile.name.slice(0,1).toUpperCase();$('gameStatus').textContent='Your turn';render();if(which==='online'){stopClock()}else startClock()}
 function stopClock(){clockRunning=false;if(clockTimer){clearInterval(clockTimer);clockTimer=null}showClocks()}
@@ -83,9 +80,57 @@ function render(){let board=$('board');board.innerHTML='';let rows=game.board();
 function renderMoves(){let h=game.history();$('moveList').innerHTML=h.length?h.map((m,i)=>(i%2===0?'<div><b>'+(Math.floor(i/2)+1)+'.</b> ':'')+m+(i%2===1?'</div>':'')).join(''):'No moves yet'}
 function squareClick(sq){if(!clockRunning||timeoutLoser||game.isGameOver()||busy)return;if(mode==='online'&&conn&&game.turn()!==myColor)return;let p=game.get(sq);if(selected&&legal.includes(sq)){let color=game.turn(),m;try{m=game.move({from:selected,to:sq,promotion:'q'})}catch{}selected=null;legal=[];if(m){clocks[color]+=increment;lastTick=performance.now();if(mode==='online'&&conn)conn.send({type:'move',move:{from:m.from,to:m.to,promotion:m.promotion},clocks:clocks});render();afterMove()}else render();return}if(p&&p.color===game.turn()){selected=sq;legal=game.moves({square:sq,verbose:true}).map(m=>m.to)}else{selected=null;legal=[]}render()}
 function afterMove(){if(game.isGameOver()){stopClock();$('gameStatus').textContent=game.isCheckmate()?'Checkmate':'Draw';return}if((mode==='computer'||mode==='masters')&&game.turn()==='b')setTimeout(aiMove,120)}
-function evaluate(){let val={p:100,n:320,b:330,r:500,q:900,k:20000},score=0;for(let r=0;r<8;r++)for(let c=0;c<8;c++){let p=game.board()[r][c];if(p)score+=(p.color==='b'?1:-1)*(val[p.type]+(p.type==='p'?(p.color==='b'?r:7-r)*5:0))}return score}
-function minimax(depth,alpha,beta,max){if(depth===0||game.isGameOver())return evaluate();let moves=game.moves({verbose:true});if(max){let best=-Infinity;for(let m of moves){game.move(m);best=Math.max(best,minimax(depth-1,alpha,beta,false));game.undo();alpha=Math.max(alpha,best);if(beta<=alpha)break}return best}else{let best=Infinity;for(let m of moves){game.move(m);best=Math.min(best,minimax(depth-1,alpha,beta,true));game.undo();beta=Math.min(beta,best);if(beta<=alpha)break}return best}}
-function aiMove(){if(!['computer','masters'].includes(mode)||game.turn()!=='b'||!clockRunning||timeoutLoser)return;busy=true;let started=performance.now();setTimeout(()=>{if(timeoutLoser||!clockRunning)return;let moves=game.moves({verbose:true}),depth=level>=7?3:level>=5?2:level>=3?2:1,best=null,score=-Infinity;for(let m of moves){game.move(m);let v=minimax(depth-1,-Infinity,Infinity,false);game.undo();v+=Math.random()*((8-level)*9+2);if(v>score){score=v;best=m}}clocks.b-=performance.now()-started;if(clocks.b<=0){clocks.b=0;timeoutLoser='b';busy=false;stopClock();toast('The computer ran out of time');return}if(best)game.move({from:best.from,to:best.to,promotion:'q'});busy=false;lastTick=performance.now();render();if(game.isGameOver()){stopClock();$('gameStatus').textContent=game.isCheckmate()?'Checkmate':'Draw'}},30)}
+function evaluate(){
+ const value={p:100,n:325,b:335,r:510,q:950,k:0};let score=0;
+ const board=game.board();
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+  const p=board[r][c];if(!p)continue;
+  const sign=p.color==='b'?1:-1,center=7-(Math.abs(3.5-r)+Math.abs(3.5-c));
+  let positional=0;
+  if(p.type==='p')positional=(p.color==='b'?(r-1):(6-r))*9+(3.5-Math.abs(3.5-c))*3;
+  if(p.type==='n')positional=center*8;
+  if(p.type==='b')positional=center*5;
+  if(p.type==='r')positional=(p.color==='b'?r:7-r)*1.5;
+  if(p.type==='q')positional=center*2;
+  if(p.type==='k')positional=-center*2;
+  score+=sign*(value[p.type]+positional);
+ }
+ return score;
+}
+function orderedMoves(moves){
+ const worth={p:100,n:325,b:335,r:510,q:950,k:20000};
+ return moves.sort((a,b)=>{
+  const rank=m=>((m.captured?10*worth[m.captured]-worth[m.piece]:0)+(m.promotion?worth[m.promotion]:0)+(m.san&&m.san.includes('+')?35:0));
+  return rank(b)-rank(a);
+ });
+}
+function minimax(depth,alpha,beta,max){
+ if(game.isCheckmate())return game.turn()==='w'?100000+depth:-100000-depth;
+ if(depth===0||game.isDraw())return evaluate();
+ const moves=orderedMoves(game.moves({verbose:true}));
+ if(max){let best=-Infinity;for(const m of moves){game.move(m);const v=minimax(depth-1,alpha,beta,false);game.undo();if(v>best)best=v;if(best>alpha)alpha=best;if(beta<=alpha)break}return best}
+ let best=Infinity;for(const m of moves){game.move(m);const v=minimax(depth-1,alpha,beta,true);game.undo();if(v<best)best=v;if(best<beta)beta=best;if(beta<=alpha)break}return best;
+}
+function aiMove(){
+ if(!['computer','masters'].includes(mode)||game.turn()!=='b'||!clockRunning||timeoutLoser)return;
+ busy=true;const started=performance.now();
+ setTimeout(()=>{
+  if(timeoutLoser||!clockRunning){busy=false;return}
+  const moves=orderedMoves(game.moves({verbose:true}));
+  const depth=level>=7?4:level>=6?3:level>=5?3:level>=3?2:1;
+  let best=null,score=-Infinity;
+  for(const m of moves){
+   game.move(m);let v=minimax(depth-1,-Infinity,Infinity,false);game.undo();
+   if(level<5)v+=(Math.random()-.5)*((5-level)*8);
+   if(v>score){score=v;best=m}
+  }
+  clocks.b-=performance.now()-started;
+  if(clocks.b<=0){clocks.b=0;timeoutLoser='b';busy=false;stopClock();toast('The computer ran out of time');return}
+  if(best)game.move({from:best.from,to:best.to,promotion:'q'});
+  busy=false;lastTick=performance.now();render();
+  if(game.isGameOver()){stopClock();$('gameStatus').textContent=game.isCheckmate()?'Checkmate':'Draw'}
+ },30);
+}
 $('undo').onclick=()=>{if(mode==='online'){toast('Unavailable in online games');return}if(!game.history().length)return;stopClock();game.undo();if(game.turn()==='b')game.undo();render();startClock()};
 $('flip').onclick=()=>{flipped=!flipped;render()};
 $('resign').onclick=()=>{if(conn&&conn.open)conn.send({type:'resign'});stopClock();$('gameStatus').textContent='Game resigned'};
@@ -232,7 +277,6 @@ function setupBoard(){
  const pale=new THREE.MeshPhysicalMaterial({color:0xe0c39c,roughness:.34,clearcoat:.24});
  const dark=new THREE.MeshPhysicalMaterial({color:0x684027,roughness:.3,clearcoat:.35});
  const top=new THREE.Mesh(new THREE.BoxGeometry(5.62,.3,5.62),timber);top.position.y=-.16;top.castShadow=true;top.receiveShadow=true;board.add(top);
- // Layered walnut frame with a narrow polished bevel-like trim.
  for(const [size,y,thick,mat] of [[5.72,-.29,.075,trim],[5.82,-.39,.12,timber],[5.9,-.465,.035,trim]]){
   const rail=new THREE.Mesh(new THREE.BoxGeometry(size,thick,size),mat);rail.position.y=y;rail.castShadow=true;board.add(rail);
  }
@@ -241,21 +285,16 @@ function setupBoard(){
   const tile=new THREE.Mesh(new THREE.BoxGeometry(.695,.055,.695),((x+z)%2)?dark:pale);
   tile.position.set((x-3.5)*.7,.025,(z-3.5)*.7);tile.castShadow=true;tile.receiveShadow=true;squares.add(tile);
  }
- // Thin inlaid frame around the playing surface.
- for(const [w,d] of [[5.68,.025],[.025,5.68]]){
-  for(const sign of [-1,1]){
-   const rail=new THREE.Mesh(new THREE.BoxGeometry(w,.018,d),trim);
-   rail.position.set(w>d?0:sign*2.82,.06,w>d?sign*2.82:0);board.add(rail);
-  }
+ for(const [w,d] of [[5.68,.025],[.025,5.68]])for(const sign of [-1,1]){
+  const rail=new THREE.Mesh(new THREE.BoxGeometry(w,.018,d),trim);
+  rail.position.set(w>d?0:sign*2.82,.06,w>d?sign*2.82:0);board.add(rail);
  }
- // Complete, stationary miniature set: every piece is physically seated on its square.
  const pieceWood=new THREE.MeshPhysicalMaterial({color:0xe8d2b1,roughness:.24,clearcoat:.8});
  const darkWood=new THREE.MeshPhysicalMaterial({color:0x392116,roughness:.25,clearcoat:.75});
  const crownGold=new THREE.MeshPhysicalMaterial({color:0xb88954,roughness:.2,metalness:.18,clearcoat:.9});
  const profile=[[0,0],[.16,0],[.19,.035],[.2,.075],[.16,.105],[.12,.16],[.1,.28],[.085,.4],[.12,.46],[.17,.5],[.18,.55],[.14,.59],[.08,.62],[0,.63]];
  function addPiece(x,z,isLight,type){
-  const g=new THREE.Group(),mat=isLight?pieceWood:darkWood;
-  const scale=({king:1.22,queen:1.16,rook:1.02,bishop:1.08,knight:1.04,pawn:.86})[type]||1;
+  const g=new THREE.Group(),mat=isLight?pieceWood:darkWood,scale=({king:1.22,queen:1.16,rook:1.02,bishop:1.08,knight:1.04,pawn:.86})[type]||1;
   const shape=profile.map(([r,y])=>new THREE.Vector2(r*(type==='rook'&&y>.45?1.25:1),y*scale));
   const body=new THREE.Mesh(new THREE.LatheGeometry(shape,48),mat);body.castShadow=true;g.add(body);
   const foot=new THREE.Mesh(new THREE.TorusGeometry(.17,.018,8,40),crownGold);foot.rotation.x=Math.PI/2;foot.position.y=.045;g.add(foot);
@@ -270,17 +309,23 @@ function setupBoard(){
    const slash=new THREE.Mesh(new THREE.BoxGeometry(.025,.18,.025),crownGold);slash.rotation.z=.48;slash.position.y=.55*scale;g.add(slash);
   }else if(type==='knight'){
    const head=new THREE.Mesh(new THREE.ConeGeometry(.13,.31,5),mat);head.rotation.z=-.42;head.position.set(.015,.66*scale,0);g.add(head);
-  }else{
-   const head=new THREE.Mesh(new THREE.SphereGeometry(.095,20,16),mat);head.position.y=.56*scale;g.add(head);
-  }
+  }else{const head=new THREE.Mesh(new THREE.SphereGeometry(.095,20,16),mat);head.position.y=.56*scale;g.add(head)}
   g.position.set((x-3.5)*.7,.06,(z-3.5)*.7);board.add(g);
  }
  const back=['rook','knight','bishop','queen','king','bishop','knight','rook'];
  for(let x=0;x<8;x++){addPiece(x,0,true,back[x]);addPiece(x,1,true,'pawn');addPiece(x,6,false,'pawn');addPiece(x,7,false,back[x]);}
+ let targetX=-.2,targetY=.22,dragging=false,lastX=0,lastY=0;
+ board.rotation.set(targetX,targetY,0);
+ const canvas=renderer.domElement;canvas.style.touchAction='none';canvas.style.cursor='grab';
+ canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';host.classList.add('is-dragging')});
+ canvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;targetY+=dx*.009;targetX=Math.max(-1.05,Math.min(.48,targetX+dy*.007))});
+ const stopDrag=()=>{dragging=false;canvas.style.cursor='grab';host.classList.remove('is-dragging')};
+ canvas.addEventListener('pointerup',stopDrag);canvas.addEventListener('pointercancel',stopDrag);canvas.addEventListener('lostpointercapture',stopDrag);
+ canvas.addEventListener('wheel',e=>{e.preventDefault();const distance=camera.position.length();const next=Math.max(7,Math.min(15,distance+e.deltaY*.008));camera.position.setLength(next);camera.lookAt(0,.1,0)},{passive:false});
  function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
  new ResizeObserver(resize).observe(host);resize();
  const clock=new THREE.Clock();
- renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();if(!reduceMotion){board.rotation.y=(t/52)*Math.PI*2;board.position.y=Math.sin(t*.55)*.035;warm.position.x=-3+Math.sin(t*.2)*.5;}renderer.render(scene,camera)});
+ renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();board.rotation.x+=(targetX-board.rotation.x)*.12;board.rotation.y+=(targetY-board.rotation.y)*.12;board.position.y=Math.sin(t*.55)*.018;warm.position.x=-3+Math.sin(t*.2)*.5;renderer.render(scene,camera)});
 }
 try{setupPawn();setupBoard()}catch(e){console.error('OpenChess 3D scene:',e)}
 </script>
