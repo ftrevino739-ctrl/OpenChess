@@ -4,13 +4,14 @@ OpenChess is an open-source chess project with a responsive browser interface.
 
 ## Features
 
-- Landing page with animated 3D-inspired chess pawn, scroll reveals and subtle hover depth.
-- Account entry screen, guest mode and Supabase authentication integration.
-- Google, Apple, Microsoft, GitHub and Discord provider buttons with brand icons.
-- Chessboard, legal moves, move history, board rotation and local computer opponent.
-- Difficulty selection and a list of grandmaster-inspired bot profiles with reference ratings.
-- Private peer-to-peer rooms without rating.
-- Bullet, blitz and rapid time controls.
+- Three animated chess pawns, cursor-following reveal, and a Liquid Glass visual system.
+- Persistent light and night themes.
+- English interface, guest access, and Supabase email/OAuth integration.
+- Google, Apple, Microsoft, GitHub, and Discord sign-in buttons.
+- Chessboard, legal moves, move history, and a local computer opponent.
+- Difficulty selection and grandmaster-inspired local bot profiles with reference ratings.
+- Private peer-to-peer rooms without a rating.
+- Bullet, blitz, and rapid time controls.
 
 ## Run locally
 
@@ -22,25 +23,31 @@ python -m http.server 8000
 
 Open http://localhost:8000.
 
-## Accounts
+## Supabase accounts
 
-GitHub Pages is static hosting. Real email and OAuth authentication requires Supabase:
+The browser client is already integrated. To connect it to a real Supabase project:
 
 1. Create a project at https://supabase.com/.
-2. Copy the Project URL and anon/public key from Project Settings → API.
-3. Set `supabaseUrl` and `supabaseAnonKey` in `auth-config.js`.
-4. Add `https://ftrevino739-ctrl.github.io/OpenChess/` to Authentication → URL Configuration.
-5. Enable and configure the OAuth providers in Supabase. Each provider requires its own developer-console credentials and callback URL.
+2. In Project Settings → API, copy the **Project URL** and the **anon/public (publishable) key**.
+3. Add those two public values to `auth-config.js` as `supabaseUrl` and `supabaseAnonKey`.
+4. Run `supabase/schema.sql` in the Supabase SQL Editor.
+5. In Authentication → URL Configuration, set the Site URL to `https://ftrevino739-ctrl.github.io/OpenChess/` and add that URL plus `http://localhost:8000/` to the allowed redirect URLs.
+6. Enable the providers you want in Authentication → Sign In / Providers. Each provider also needs its own OAuth client credentials in its provider console. Use the callback URL shown by Supabase in that provider's console.
+7. Save the changes and test email sign-up, email sign-in, and each enabled OAuth provider.
 
-Never publish a Supabase service-role key or OAuth client secret. Guest profiles are stored in the current browser.
+Do not publish a `service_role` key or an OAuth client secret. The Project URL and anon/publishable key are intended to be public when Row Level Security is enabled.
+
+**Connection status:** the application code and database schema are prepared, but this repository does not yet contain a project URL or anon/public key. OAuth provider credentials must also be supplied in the Supabase dashboard before those providers can sign in.
+
+See [SUPABASE_SETUP.md](SUPABASE_SETUP.md) for the full setup checklist.
 
 ## Online play and ratings
 
-Private rooms currently use PeerJS for peer-to-peer transport. This is not a server-authoritative matchmaking service. Rated matchmaking, persistent ratings and Elo updates require a backend and are not yet active. Grandmaster profiles are local computer opponents with reference ratings, not official Chess.com bots or exact replicas of those players.
+Private rooms currently use PeerJS for peer-to-peer transport. This is not a server-authoritative matchmaking service. Rated matchmaking, persistent ratings, and Elo updates still require a dedicated game backend. Grandmaster profiles are local computer opponents with approximate reference ratings; they are not official Chess.com bots or exact replicas of those players.
 
 ## Deployment
 
-GitHub Pages publishes the root directory from the `main` branch.
+GitHub Pages publishes the root directory from the `main` branch:
 
 https://ftrevino739-ctrl.github.io/OpenChess/
 
