@@ -591,3 +591,29 @@ html[data-theme=dark] .switch-moon{stroke:#f1dfc9!important}
 @media(max-width:850px){.play-grid-primary{grid-template-columns:repeat(2,minmax(0,1fr))}.bot-list{grid-template-columns:1fr}}
 @media(max-width:620px){.play-grid-primary{grid-template-columns:1fr}.play-grid-primary .play-card{min-height:190px}.feature-icon{width:78px;height:78px}.top-actions .btn{padding:7px 9px;font-size:10px}.theme-switch{transform:scale(.92);transform-origin:center}}
 @media(prefers-reduced-motion:reduce){.feature-card,.play-card,.bot-choice,.theme-switch-thumb{transition:none!important}}
+
+
+/* 2026-12-12: larger hero sculpture and sharp, scalable feature illustrations */
+.hero{min-height:790px;grid-template-columns:minmax(0,1fr) minmax(460px,560px);gap:5vw;padding-left:clamp(24px,6vw,96px);padding-right:clamp(24px,6vw,96px)}
+.hero-stage{height:560px;min-width:0}
+.pawn-wrap{width:min(100%,440px);height:520px;min-height:480px}
+#pawn3d{width:100%;height:100%;display:block}
+.feature-icon{width:96px;height:96px;border-radius:20px;margin-bottom:22px;background:#f0e5d8;border:1px solid #e3d2c0;display:grid;place-items:center;overflow:hidden}
+.feature-icon svg{display:block;width:70px;height:70px;fill:none;stroke:#805b3e;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.feature-icon svg .filled{fill:#b9875c;stroke:#805b3e;stroke-width:1.8}
+.feature-icon-2 svg .filled,.feature-icon-3 svg .filled,.feature-icon-4 svg .filled,.feature-icon-5 svg .filled,.feature-icon-6 svg .filled{fill:#c99c72}
+.feature-icon-1,.feature-icon-2,.feature-icon-3,.feature-icon-4,.feature-icon-5,.feature-icon-6{background-image:none!important;background-position:initial!important}
+html[data-theme=dark] .feature-icon{background:#342a23;border-color:#574333}
+html[data-theme=dark] .feature-icon svg{stroke:#d8b58e}
+html[data-theme=dark] .feature-icon svg .filled{fill:#9c704b;stroke:#d8b58e}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr minmax(300px,420px);gap:20px}
+ .hero-stage{height:470px}
+ .pawn-wrap{height:440px;min-height:420px}
+}
+@media(max-width:680px){
+ .hero{grid-template-columns:1fr;min-height:0;padding-top:120px;padding-bottom:48px}
+ .hero-stage{height:420px;width:100%;max-width:440px;margin:0 auto}
+ .pawn-wrap{height:410px;min-height:390px}
+ .hero-stage #pawn3d{max-height:100%}
+}
