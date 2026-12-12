@@ -707,3 +707,24 @@ html[data-theme=dark] .feature-card p{color:#c6b39f}
 
 /* Explicitly restore the two hero callouts after the legacy reset rule. */
 .hero-stage>.stage-chip{display:flex!important}
+
+
+/* Guest play + Apple-inspired scroll depth and liquid-glass motion */
+.btn-guest{border:1px solid rgba(132,96,66,.22);background:rgba(255,250,244,.48);color:#684a32;backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 22px rgba(76,51,32,.07)}
+.btn-guest:hover{transform:translateY(-2px);background:rgba(255,255,255,.78);box-shadow:inset 0 1px 0 #fff,0 13px 28px rgba(76,51,32,.12)}
+.guest-note{margin-top:18px;text-align:center;font-size:11px;color:#8c7a68}.guest-note button{border:0;background:none;color:#805638;font:700 11px Manrope,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.scroll-progress{position:fixed;z-index:1000;left:0;top:0;width:100%;height:3px;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#a77a52,#e4c7a5,#9c704b);box-shadow:0 1px 8px #9b704b55;pointer-events:none}
+.depth-in{animation:depth-arrive .9s cubic-bezier(.2,.75,.2,1) both}
+@keyframes depth-arrive{from{opacity:.35;transform:perspective(1200px) translateY(48px) rotateX(5deg) scale(.975);filter:blur(3px)}to{opacity:1;transform:perspective(1200px) translateY(0) rotateX(0) scale(1);filter:blur(0)}}
+.feature-card,.quick-ribbon-inner,.auth-card,.play-card,.game-panel{transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.2,1),box-shadow .45s ease,border-color .35s ease}
+.feature-card:hover,.play-card:hover{transform:perspective(1000px) translateY(-7px) rotateX(1.5deg) rotateY(-1deg)}
+.stage-chip{transition:transform .55s cubic-bezier(.2,.75,.2,1),box-shadow .4s ease}
+.stage-chip:hover{transform:translateY(-5px) rotateX(3deg);box-shadow:0 22px 45px rgba(73,49,32,.17)}
+html[data-theme=dark] .btn-guest{background:rgba(55,42,31,.58);color:#ead5bd;border-color:#705338}
+html[data-theme=dark] .guest-note{color:#c2ad96}html[data-theme=dark] .guest-note button{color:#e4bd91}
+@supports(animation-timeline:view()){
+ .feature-card,.about-art,.about-copy,.section-heading,.auth-intro{animation:scroll-lift linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
+ @keyframes scroll-lift{from{opacity:.45;transform:perspective(1100px) translateY(58px) rotateX(5deg) scale(.97);filter:blur(2px)}to{opacity:1;transform:perspective(1100px) translateY(0) rotateX(0) scale(1);filter:blur(0)}}
+}
+@media(max-width:680px){.hero-buttons{flex-wrap:wrap}.btn-guest{flex-basis:100%;justify-content:center}.guest-note{line-height:1.8}}
+@media(prefers-reduced-motion:reduce){.depth-in{animation:none!important}.feature-card,.play-card,.stage-chip,.btn-guest{transition:none!important}.scroll-progress{display:none}}
