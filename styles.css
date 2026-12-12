@@ -704,3 +704,6 @@ html[data-theme=dark] .feature-card p{color:#c6b39f}
  .feature-icon{transition:transform .28s ease,box-shadow .28s ease}
  .feature-card:hover .feature-icon{transform:translateY(-3px) rotate(-3deg);box-shadow:9px 12px 19px rgba(102,70,44,.16),-5px -5px 12px #fff,inset 1px 1px 2px #fff}
 }
+
+/* Explicitly restore the two hero callouts after the legacy reset rule. */
+.hero-stage>.stage-chip{display:flex!important}
