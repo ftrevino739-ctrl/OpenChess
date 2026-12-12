@@ -469,3 +469,15 @@ body{background:#f5eee7;color:#382a22}
 .board-3d-stage .mini-board,.board-3d-stage .board-3d-base,
 .board-3d-stage .mini-piece{display:none!important;visibility:hidden!important}
 .pawn-wrap canvas#pawn3d,.board-3d-stage canvas#board3d{display:block!important;visibility:visible!important;opacity:1!important}
+
+
+/* Realistic, physically grounded Three.js showcase */
+.hero-stage{perspective:1400px}
+.pawn-wrap{width:min(100%,360px);height:410px;position:relative;display:block;transform-style:preserve-3d;animation:none!important}
+.pawn-wrap:after{content:"";position:absolute;z-index:0;left:50%;bottom:36px;width:170px;height:30px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(35,22,13,.3),transparent 72%);filter:blur(8px);pointer-events:none}
+.pawn-wrap canvas#pawn3d{position:relative;z-index:1;display:block;width:100%;height:100%}
+.about-art{perspective:1100px}
+.board-3d-stage{width:100%;height:350px;position:relative;overflow:hidden;transform-style:preserve-3d}
+.board-3d-stage canvas#board3d{display:block;width:100%;height:100%}
+@media(max-width:720px){.pawn-wrap{height:330px}.board-3d-stage{height:290px}}
+@media(prefers-reduced-motion:reduce){.pawn-wrap{animation:none!important}}
