@@ -57,7 +57,7 @@ jobs:
             ['Cursor Reveal layer', /class="cursor-reveal"/],
             ['Night mode controls', /data-theme-toggle/],
             ['Authenticated Liquid Glass workspace', /Unified authenticated workspace/],
-            ['Post-login theme control', /id="app"[\\s\\S]*?data-theme-toggle/],
+            ['Post-login theme control', html.includes('id="app"') && html.slice(html.indexOf('id="app"')).includes('data-theme-toggle')],
             ['SVG navigation icons', /class="side-icon" aria-hidden="true"><svg/],
             ['Sculpted 3D hero pawn', /aria-label="Three-dimensional sculpted chess pawn"/],
             ['Coffee and porcelain color palette', /--coffee-deep:#412b1f/],
