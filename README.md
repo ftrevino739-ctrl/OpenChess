@@ -29,7 +29,7 @@ The browser client is already integrated. To connect it to a real Supabase proje
 
 1. Create a project at https://supabase.com/.
 2. In Project Settings → API, copy the **Project URL** and the **anon/public (publishable) key**.
-3. Add those two public values to `auth-config.js` as `supabaseUrl` and `supabaseAnonKey`.
+3. Add repository Actions variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`; the Pages workflow injects them into `auth-config.js` at build time. For local testing, set the values in `auth-config.js`.
 4. Run `supabase/schema.sql` in the Supabase SQL Editor.
 5. In Authentication → URL Configuration, set the Site URL to `https://ftrevino739-ctrl.github.io/OpenChess/` and add that URL plus `http://localhost:8000/` to the allowed redirect URLs.
 6. Enable the providers you want in Authentication → Sign In / Providers. Each provider also needs its own OAuth client credentials in its provider console. Use the callback URL shown by Supabase in that provider's console.
