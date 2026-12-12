@@ -45,7 +45,7 @@ jobs:
           if (pawns.length !== 3) throw new Error('The hero must contain exactly three animated pawns');
           console.log('OpenChess interface checks passed');
           NODE
-          node --check auth-config.js
+          node --input-type=module --check < auth-config.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
