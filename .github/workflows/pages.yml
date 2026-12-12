@@ -31,7 +31,7 @@ jobs:
               'const authConfig = ' + JSON.stringify({ supabaseUrl, supabaseAnonKey }, null, 2) + ';',
               'export default authConfig;',
               ''
-            ].join('\\n'));
+            ].join('\n'));
             console.log('Supabase browser configuration loaded from repository variables.');
             NODE
           else
@@ -42,7 +42,7 @@ jobs:
           node --input-type=module <<'NODE'
           import { readFileSync, writeFileSync } from 'node:fs';
           const html = readFileSync('index.html', 'utf8');
-          const match = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
+          const match = html.match(/<script type="module">([\s\S]*?)<\/script>/);
           if (!match) throw new Error('OpenChess module script was not found');
           writeFileSync('/tmp/openchess.mjs', match[1]);
           NODE
@@ -57,15 +57,15 @@ jobs:
             ['Cursor Reveal layer', /class="cursor-reveal"/],
             ['Night mode controls', /data-theme-toggle/],
             ['Authenticated Liquid Glass workspace', /Unified authenticated workspace/],
-            ['Post-login theme control', /id="app"[\\s\\S]*?data-theme-toggle/],
+            ['Post-login theme control', /id="app"[\s\S]*?data-theme-toggle/],
             ['SVG navigation icons', /class="side-icon" aria-hidden="true"><svg/],
             ['Sculpted 3D hero pawn', /aria-label="Three-dimensional sculpted chess pawn"/],
-            ['3D chessboard in the about section', /class="board-3d-stage"[\\s\\S]*?class="mini-board"/],
+            ['3D chessboard in the about section', /class="board-3d-stage"[\s\S]*?class="mini-board"/],
             ['Coffee and porcelain color palette', /--coffee-deep:#412b1f/],
             ['Guest access removed', !/Continue as guest|guestEnter|guest:false/i.test(html)],
             ['GitHub call to action', /View on GitHub/],
             ['OpenChess description', /free, open-source chess game you can play right in your browser/],
-            ['Supabase browser integration', /createClient\\(authConfig\\.supabaseUrl,authConfig\\.supabaseAnonKey\\)/]
+            ['Supabase browser integration', /createClient\(authConfig\.supabaseUrl,authConfig\.supabaseAnonKey\)/]
           ];
           for (const [label, pattern] of required) {
             if (pattern instanceof RegExp ? !pattern.test(html) : !pattern) throw new Error('Missing: ' + label);
