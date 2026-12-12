@@ -57,7 +57,7 @@ jobs:
           const css = readFileSync('styles.css', 'utf8');
           const count = (value) => html.split(value).length - 1;
           const required = [
-            ['external stylesheet linked', html.includes('./styles.css?v=20261212-8')],
+            ['external stylesheet linked', html.includes('./styles.css?v=20261212-9')],
             ['no inline style or visible CSS fragments', count('<style>') === 0 && !html.includes('48%,transparent 72%)} .pawn-wrap')],
             ['Google sign-in button', html.includes('data-provider="google"')],
             ['GitHub sign-in button', html.includes('data-provider="github"')],
@@ -66,6 +66,8 @@ jobs:
             ['one board host', count('class="board-3d-stage"') === 1],
             ['six crisp inline feature illustrations', count('class="feature-icon feature-icon-') === 6 && count('<svg viewBox="0 0 96 96"') === 6],
             ['enlarged pawn camera framing', html.includes('camera.position.set(0,.98,6.25)')],
+            ['quick highlights ribbon', html.includes('class="quick-ribbon"') && count('class="quick-item"') === 3],
+            ['six upgraded inline SVG icons', count('class="feature-icon feature-icon-') === 6 && count('<svg viewBox="0 0 96 96"') === 6],
             ['no fallback pawn markup', !html.includes('pawn-fallback') && !html.includes('pawn-center')],
             ['no fallback board markup', !html.includes('mini-board') && !html.includes('board-3d-base')],
             ['Three.js pawn renderer', html.includes("makeRenderer(host,'pawn3d')")],
