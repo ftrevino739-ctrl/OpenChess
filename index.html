@@ -256,9 +256,9 @@ html,body,#landing{background:#f7f2ea;color:#38291f}
 /* Sculpted 3D board in the about section */
 .board-3d-stage{width:310px;height:280px;position:relative;display:grid;place-items:center;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-32deg);filter:drop-shadow(0 25px 24px rgba(63,40,23,.15))}
 .board-3d-base{position:absolute;width:236px;height:236px;border-radius:8px;background:linear-gradient(145deg,#9b7250,#4a2f1e);border:1px solid #4d3020;transform:translateZ(-17px);box-shadow:0 0 0 5px #b68a62,0 0 0 10px #69452e,0 20px 28px rgba(45,28,17,.3)}
-.mini-board{width:224px;height:224px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);position:relative;transform:none;transform-style:preserve-3d;border:5px solid #704a30;border-radius:4px;overflow:visible;box-shadow:0 5px 0 #634029,0 9px 0 #4e321f,0 16px 20px rgba(48,30,18,.24);background:#f5e9d8}
+.mini-board{width:224px;height:224px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);position:relative;transform:none;transform-style:preserve-3d;border:5px solid #704a30;border-radius:4px;overflow:visible;box-shadow:0 5px 0 #634029,0 9px 0 #4e321f,0 16px 20px rgba(48,30,18,.24);background:#f5e9d8}
 .mini-board i{display:block;min-width:0;min-height:0;background:#f4e8d8;border:0;box-shadow:inset 0 0 0 1px rgba(89,59,36,.08)}
-.mini-board i:nth-child(8n+1),.mini-board i:nth-child(8n+3),.mini-board i:nth-child(8n+6),.mini-board i:nth-child(8n+8){background:#936b4b}
+.mini-board i:nth-child(16n+2),.mini-board i:nth-child(16n+4),.mini-board i:nth-child(16n+5),.mini-board i:nth-child(16n+7),.mini-board i:nth-child(16n+9),.mini-board i:nth-child(16n+11),.mini-board i:nth-child(16n+14),.mini-board i:nth-child(16n+16){background:#936b4b}
 .mini-board i:before,.mini-board i:after{display:none;content:none}
 .mini-piece{position:absolute;width:56px;height:82px;z-index:3;transform-style:preserve-3d;filter:drop-shadow(0 7px 5px rgba(49,31,19,.28))}
 .mini-piece svg{width:100%;height:100%;overflow:visible}
@@ -363,6 +363,18 @@ html,body,#landing{background:#f7f2ea;color:#38291f}
  .mini-piece{width:48px;height:72px}
 }
 
+/* Gentle physical motion for the sculpted wooden homepage board */
+@keyframes board-float{
+  0%,100%{transform:translateY(0) rotateX(56deg) rotateZ(-32deg)}
+  50%{transform:translateY(-10px) rotateX(56deg) rotateZ(-32deg)}
+}
+.board-3d-stage{animation:board-float 7s ease-in-out infinite;transform-origin:50% 58%}
+.board-3d-base{box-shadow:0 0 0 5px #b68a62,0 0 0 10px #69452e,0 24px 34px rgba(45,28,17,.34),inset 0 2px 4px rgba(255,230,202,.25)}
+.mini-board{box-shadow:0 5px 0 #634029,0 9px 0 #4e321f,0 16px 20px rgba(48,30,18,.24),inset 0 1px 0 rgba(255,245,230,.55)}
+.mini-piece{transform-style:preserve-3d}
+@media(prefers-reduced-motion:reduce){.board-3d-stage{animation:none}}
+.auth-status[data-state="error"]{color:#9b3f31;background:rgba(255,235,229,.88);border-color:rgba(190,89,67,.2)}
+.oauth:disabled{opacity:.68;cursor:wait;transform:none}
 </style>
 </head>
 <body>
@@ -408,7 +420,7 @@ html,body,#landing{background:#f7f2ea;color:#38291f}
 <article class="feature-card reveal"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></div><h3>Every screen</h3><p>A clean layout for desktop, tablet, and mobile.</p></article>
 <article class="feature-card reveal"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 9-8 9-8-9 8-9Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div><h3>Open source</h3><p>Read the code, report an issue, or contribute a change.</p></article>
 </div></div></section>
-<section class="section about" id="about"><div class="section-inner about-grid"><div class="about-art reveal"><div class="board-3d-stage" role="img" aria-label="A three-dimensional wooden chessboard with carved pawns"><div class="board-3d-base"></div><div class="mini-board"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div><div class="mini-piece mini-piece-one" aria-hidden="true"><svg viewBox="0 0 90 130"><defs><radialGradient id="miniPawnOne" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#fffdf8"/><stop offset=".4" stop-color="#e8d8c5"/><stop offset="1" stop-color="#987355"/></radialGradient></defs><ellipse cx="45" cy="122" rx="31" ry="5" fill="#4b3324" opacity=".25"/><circle cx="45" cy="22" r="16" fill="url(#miniPawnOne)" stroke="#7d5940" stroke-width="2"/><path d="M33 40c0 13 8 18 11 31 2 7-1 13-10 18-8 3-13 9-15 19l-3 8h58l-3-8c-2-10-7-16-15-19-9-5-12-11-10-18 3-13 11-18 11-31" fill="url(#miniPawnOne)" stroke="#7d5940" stroke-width="2"/><path d="M16 112h58c5 0 8 3 8 7s-3 7-8 7H16c-5 0-8-3-8-7s3-7 8-7Z" fill="#987355" stroke="#68482f" stroke-width="2"/></svg></div><div class="mini-piece mini-piece-two" aria-hidden="true"><svg viewBox="0 0 90 130"><defs><radialGradient id="miniPawnTwo" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#9b775a"/><stop offset=".42" stop-color="#6f4a32"/><stop offset="1" stop-color="#3e291d"/></radialGradient></defs><ellipse cx="45" cy="122" rx="31" ry="5" fill="#2e1e15" opacity=".28"/><circle cx="45" cy="22" r="16" fill="url(#miniPawnTwo)" stroke="#321f15" stroke-width="2"/><path d="M33 40c0 13 8 18 11 31 2 7-1 13-10 18-8 3-13 9-15 19l-3 8h58l-3-8c-2-10-7-16-15-19-9-5-12-11-10-18 3-13 11-18 11-31" fill="url(#miniPawnTwo)" stroke="#321f15" stroke-width="2"/><path d="M16 112h58c5 0 8 3 8 7s-3 7-8 7H16c-5 0-8-3-8-7s3-7 8-7Z" fill="#563823" stroke="#321f15" stroke-width="2"/></svg></div></div></div><div class="about-copy reveal"><div class="eyebrow"><i></i> ABOUT OPENCHESS</div><h2>Made to play. Open to everyone.</h2><p>OpenChess is an open-source chess project. The code is public, the work is shared, and anyone can inspect it, report a problem, or help improve the game.</p><div class="about-points"><div class="about-point"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span> Play friends in private rooms</div><div class="about-point"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span> Practice against the computer</div><div class="about-point"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span> Free and open source</div></div><a class="btn btn-primary" style="display:inline-flex;margin-top:26px" href="https://github.com/ftrevino739-ctrl/OpenChess" target="_blank" rel="noreferrer">View on GitHub</a></div></div></section>
+<section class="section about" id="about"><div class="section-inner about-grid"><div class="about-art reveal"><div class="board-3d-stage" role="img" aria-label="A three-dimensional wooden chessboard with carved pawns"><div class="board-3d-base"></div><div class="mini-board" aria-hidden="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div><div class="mini-piece mini-piece-one" aria-hidden="true"><svg viewBox="0 0 90 130"><defs><radialGradient id="miniPawnOne" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#fffdf8"/><stop offset=".4" stop-color="#e8d8c5"/><stop offset="1" stop-color="#987355"/></radialGradient></defs><ellipse cx="45" cy="122" rx="31" ry="5" fill="#4b3324" opacity=".25"/><circle cx="45" cy="22" r="16" fill="url(#miniPawnOne)" stroke="#7d5940" stroke-width="2"/><path d="M33 40c0 13 8 18 11 31 2 7-1 13-10 18-8 3-13 9-15 19l-3 8h58l-3-8c-2-10-7-16-15-19-9-5-12-11-10-18 3-13 11-18 11-31" fill="url(#miniPawnOne)" stroke="#7d5940" stroke-width="2"/><path d="M16 112h58c5 0 8 3 8 7s-3 7-8 7H16c-5 0-8-3-8-7s3-7 8-7Z" fill="#987355" stroke="#68482f" stroke-width="2"/></svg></div><div class="mini-piece mini-piece-two" aria-hidden="true"><svg viewBox="0 0 90 130"><defs><radialGradient id="miniPawnTwo" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#9b775a"/><stop offset=".42" stop-color="#6f4a32"/><stop offset="1" stop-color="#3e291d"/></radialGradient></defs><ellipse cx="45" cy="122" rx="31" ry="5" fill="#2e1e15" opacity=".28"/><circle cx="45" cy="22" r="16" fill="url(#miniPawnTwo)" stroke="#321f15" stroke-width="2"/><path d="M33 40c0 13 8 18 11 31 2 7-1 13-10 18-8 3-13 9-15 19l-3 8h58l-3-8c-2-10-7-16-15-19-9-5-12-11-10-18 3-13 11-18 11-31" fill="url(#miniPawnTwo)" stroke="#321f15" stroke-width="2"/><path d="M16 112h58c5 0 8 3 8 7s-3 7-8 7H16c-5 0-8-3-8-7s3-7 8-7Z" fill="#563823" stroke="#321f15" stroke-width="2"/></svg></div></div></div><div class="about-copy reveal"><div class="eyebrow"><i></i> ABOUT OPENCHESS</div><h2>Made to play. Open to everyone.</h2><p>OpenChess is an open-source chess project. The code is public, the work is shared, and anyone can inspect it, report a problem, or help improve the game.</p><div class="about-points"><div class="about-point"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span> Play friends in private rooms</div><div class="about-point"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span> Practice against the computer</div><div class="about-point"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg></span> Free and open source</div></div><a class="btn btn-primary" style="display:inline-flex;margin-top:26px" href="https://github.com/ftrevino739-ctrl/OpenChess" target="_blank" rel="noreferrer">View on GitHub</a></div></div></section>
 <footer class="footer"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5.5a8 8 0 0 0-8 8c0 3.2 1.9 5.9 4.6 7.2L17 27h14l-3.6-6.3A8 8 0 0 0 24 5.5Z" fill="currentColor"/><path d="M17 29h14l3.2 7H13.8l3.2-7ZM12 39h24v3H12z" fill="currentColor"/></svg></span>OpenChess</a><span>One more game.</span><span>© OpenChess</span></footer>
 </div>
 <div id="app" class="hidden">
@@ -470,11 +482,71 @@ $('joinRoom').onclick=()=>{let id=$('roomCode').value.trim();if(!id)return toast
 function receivePeer(d){if(d.type==='move'){try{game.move(d.move)}catch{return}clocks=d.clocks||clocks;lastTick=performance.now();render()}if(d.type==='resign'){stopClock();toast('Your opponent resigned')}}
 function enterApp(){ $('landing').classList.add('hidden');$('app').classList.remove('hidden');$('appUser').textContent=profile.name;$('sideName').textContent=profile.name;$('sideAvatar').textContent=profile.name.slice(0,1).toUpperCase();window.scrollTo(0,0);appView('play')}
 document.querySelectorAll('[data-auth-tab]').forEach(b=>b.onclick=()=>{authMode=b.dataset.authTab;document.querySelectorAll('[data-auth-tab]').forEach(x=>x.classList.toggle('active',x===b));$('authTitle').textContent=authMode==='signup'?'Create your account':'Welcome back';$('authUsername').classList.toggle('hidden',authMode!=='signup');$('authSubmit').textContent=authMode==='signup'?'Create account':'Sign in';$('authPassword').autocomplete=authMode==='signup'?'new-password':'current-password'});
+const AUTH_REDIRECT_URL='https://ftrevino739-ctrl.github.io/OpenChess/';
+function authMessage(message,isError=false){const el=$('authStatus');if(el){el.textContent=message;el.dataset.state=isError?'error':'info'}if(isError)toast(message)}
+function readOAuthError(){
+ const params=new URLSearchParams(location.search);
+ const hash=new URLSearchParams(location.hash.replace(/^#/,''));
+ const description=params.get('error_description')||hash.get('error_description');
+ const code=params.get('error_code')||hash.get('error_code');
+ const error=params.get('error')||hash.get('error');
+ if(description||error){const message=[code,error,description].filter(Boolean).join(': ');authMessage('OAuth sign-in failed: '+decodeURIComponent(message.replace(/\\+/g,' ')),true);history.replaceState({},document.title,AUTH_REDIRECT_URL);return true}
+ return false;
+}
+const returnedWithOAuthError=readOAuthError();
 const configured=Boolean(authConfig?.supabaseUrl&&authConfig?.supabaseAnonKey);
-if(configured){try{const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');supabase=createClient(authConfig.supabaseUrl,authConfig.supabaseAnonKey);let {data}=await supabase.auth.getUser();if(data.user){authenticated=true;profile={name:data.user.user_metadata?.username||data.user.email?.split('@')[0]||'Player'};enterApp()}supabase.auth.onAuthStateChange((_e,session)=>{if(session?.user){authenticated=true;profile={name:session.user.user_metadata?.username||session.user.email?.split('@')[0]||'Player'};enterApp()}})}catch(e){$('authStatus').textContent='Could not connect to the account service.'}}
-else $('authStatus').textContent='Account sign-in is not connected yet. Supabase must be connected before you can create an account or sign in.';
-document.querySelectorAll('[data-provider]').forEach(b=>b.onclick=async()=>{if(!supabase){toast('Account sign-in is not connected yet');return}let provider=b.dataset.provider,options={redirectTo:location.origin+location.pathname};if(provider==='azure')options.scopes='openid profile email';let {error}=await supabase.auth.signInWithOAuth({provider,options});if(error)toast(error.message)});
-$('authForm').onsubmit=async e=>{e.preventDefault();if(!supabase){toast('Account sign-in is not connected yet');return}let email=$('authEmail').value.trim(),password=$('authPassword').value;if(authMode==='signup'){let username=$('authUsername').value.trim()||email.split('@')[0];let {error}=await supabase.auth.signUp({email,password,options:{data:{username},emailRedirectTo:location.origin+location.pathname}});if(error)toast(error.message);else $('authStatus').textContent='Check your email to confirm your account.'}else{let {error}=await supabase.auth.signInWithPassword({email,password});if(error)toast(error.message)}};
+if(configured){
+ try{
+  const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
+  supabase=createClient(authConfig.supabaseUrl,authConfig.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
+  supabase.auth.onAuthStateChange((event,session)=>{
+   if(session?.user){
+    authenticated=true;
+    profile={name:session.user.user_metadata?.username||session.user.email?.split('@')[0]||'Player'};
+    enterApp();
+   }else if(event==='SIGNED_OUT'){authenticated=false}
+  });
+  const {data,error}=await supabase.auth.getSession();
+  if(error)authMessage('Supabase session error: '+error.message,true);
+  else if(data.session?.user){
+   authenticated=true;
+   profile={name:data.session.user.user_metadata?.username||data.session.user.email?.split('@')[0]||'Player'};
+   enterApp();
+  }else if(!returnedWithOAuthError)authMessage('Choose a sign-in method or create your OpenChess account.');
+ }catch(e){authMessage('Could not connect to Supabase: '+(e?.message||String(e)),true)}
+}else authMessage('Account sign-in is not connected. Check the Supabase project URL and publishable key.',true);
+document.querySelectorAll('[data-provider]').forEach(button=>button.onclick=async()=>{
+ if(!supabase){authMessage('Supabase is not connected. Reload after checking the project settings.',true);return}
+ const provider=button.dataset.provider;
+ const original=button.innerHTML;
+ button.disabled=true;
+ button.setAttribute('aria-busy','true');
+ button.textContent='Connecting…';
+ try{
+  const options={redirectTo:AUTH_REDIRECT_URL};
+  if(provider==='azure')options.scopes='openid profile email';
+  const {error}=await supabase.auth.signInWithOAuth({provider,options});
+  if(error)authMessage(provider+' sign-in: '+error.message,true);
+ }catch(error){authMessage(provider+' sign-in: '+(error?.message||String(error)),true)}
+ finally{button.disabled=false;button.removeAttribute('aria-busy');button.innerHTML=original}
+});
+$('authForm').onsubmit=async e=>{
+ e.preventDefault();
+ if(!supabase){authMessage('Supabase is not connected.',true);return}
+ const email=$('authEmail').value.trim(),password=$('authPassword').value;
+ const submit=$('authSubmit');submit.disabled=true;
+ try{
+  if(authMode==='signup'){
+   const username=$('authUsername').value.trim()||email.split('@')[0];
+   const {error}=await supabase.auth.signUp({email,password,options:{data:{username},emailRedirectTo:AUTH_REDIRECT_URL}});
+   if(error)authMessage(error.message,true);else authMessage('Check your email to confirm your OpenChess account.');
+  }else{
+   const {error}=await supabase.auth.signInWithPassword({email,password});
+   if(error)authMessage(error.message,true);
+  }
+ }catch(error){authMessage(error?.message||String(error),true)}
+ finally{submit.disabled=false}
+};
 $('exitApp').onclick=()=>{if(supabase)supabase.auth.signOut();$('app').classList.add('hidden');$('landing').classList.remove('hidden');window.scrollTo(0,0)};
 $('homeLink').onclick=e=>{e.preventDefault();$('gameView').classList.add('hidden');$('playView').classList.remove('hidden');appView('play')};
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
