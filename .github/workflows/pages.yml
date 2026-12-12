@@ -71,8 +71,10 @@ jobs:
           if (!html.includes('createClient(authConfig.supabaseUrl,authConfig.supabaseAnonKey')) throw new Error('Missing: Supabase browser integration');
           if (!html.includes('@keyframes board-float') || !html.includes('@keyframes float')) throw new Error('Missing: floating 3D chess pieces');
           if (!html.includes('readOAuthError()')) throw new Error('Missing: OAuth callback handling');
-          const board = html.match(/<div class="mini-board" aria-hidden="true">([\\s\\S]*?)<\\/div>/)?.[1] || '';
-          if ((board.match(/<i aria-hidden="true"><\\/i>/g) || []).length !== 64) throw new Error('The homepage board must contain 64 squares');
+          const boardStart = html.indexOf('<div class="mini-board" aria-hidden="true">');
+          const boardEnd = html.indexOf('</div>', boardStart);
+          const board = boardStart >= 0 && boardEnd > boardStart ? html.slice(boardStart, boardEnd) : '';
+          if ((board.match(/<i aria-hidden="true">/g) || []).length !== 64) throw new Error('The homepage board must contain 64 squares');
           const pawn = html.match(/class="pawn pawn-center"/g) || [];
           if (pawn.length !== 1 || !/keyframes pawn-turn/.test(html)) throw new Error('The hero must contain one rotating 3D pawn');
           console.log('OpenChess interface checks passed');
