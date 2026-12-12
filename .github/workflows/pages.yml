@@ -33,7 +33,7 @@ jobs:
               ''
             ].join('\n'));
             console.log('Supabase browser configuration loaded from repository variables.');
-            NODE
+          NODE
           else
             echo "Using the public Supabase browser configuration committed in auth-config.js."
           fi
