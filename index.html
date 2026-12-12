@@ -422,7 +422,6 @@ html,body,#landing{background:#f7f2ea;color:#38291f}
 @media(max-width:720px){.auth-layout{grid-template-columns:1fr;gap:30px}.auth-card{max-width:520px;width:100%;margin:auto}.about-art{height:340px}.board-3d-stage{width:300px;height:280px}}
 @media(prefers-reduced-motion:reduce){.pawn-wrap,.board-3d-stage{animation:none!important}}
 
-</style>
 
 /* Real-time 3D / warm Liquid Glass */
 :root{--wood:#765039;--wood-dark:#38251c;--porcelain:#f7eee4;--glass-warm:rgba(255,248,240,.46)}
@@ -474,6 +473,7 @@ body{background:#f5eee7;color:#382a22}
 .footer{color:#8a7462}
 @media(max-width:720px){.pawn-wrap{height:340px}.auth-card{padding:22px}.feature-card{min-height:210px}}
 @media(prefers-reduced-motion:reduce){#pawn3d,#board3d{animation:none}}
+</style>
 </head>
 <body>
 <div class="cursor-reveal" id="cursorReveal" aria-hidden="true"></div>
@@ -604,7 +604,12 @@ document.querySelectorAll('[data-provider]').forEach(button=>button.onclick=asyn
   const options={redirectTo:AUTH_REDIRECT_URL};
   if(provider==='azure')options.scopes='openid profile email';
   const {error}=await supabase.auth.signInWithOAuth({provider,options});
-  if(error)authMessage(provider+' sign-in: '+error.message,true);
+  if(error){
+   const detail=error.message||'Unknown authentication error';
+   const unsupported=/unsupported provider|provider is not enabled/i.test(detail);
+   const label={google:'Google',apple:'Apple',azure:'Microsoft',github:'GitHub'}[provider]||provider;
+   authMessage(unsupported?label+' sign-in is not enabled in this Supabase project yet. Enable '+provider+' under Authentication → Sign In / Providers in the Supabase dashboard, save the provider credentials, then try again.':'Could not connect with '+label+': '+detail,true);
+  }
  }catch(error){authMessage(provider+' sign-in: '+(error?.message||String(error)),true)}
  finally{button.disabled=false;button.removeAttribute('aria-busy');button.innerHTML=original}
 });
