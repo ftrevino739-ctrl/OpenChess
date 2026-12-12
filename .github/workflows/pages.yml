@@ -57,7 +57,7 @@ jobs:
           const css = readFileSync('styles.css', 'utf8');
           const count = (value) => html.split(value).length - 1;
           const required = [
-            ['external stylesheet linked', html.includes('./styles.css?v=20261212-5')],
+            ['external stylesheet linked', html.includes('./styles.css?v=20261212-6')],
             ['no inline style or visible CSS fragments', count('<style>') === 0 && !html.includes('48%,transparent 72%)} .pawn-wrap')],
             ['Google sign-in button', html.includes('data-provider="google"')],
             ['GitHub sign-in button', html.includes('data-provider="github"')],
