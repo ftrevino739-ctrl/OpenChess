@@ -1,7 +1,9 @@
-// Supabase project settings for OpenChess authentication.
-// Add your project URL and anon/public key here. Never place a service-role key in this file.
+// Public Supabase project settings used by the browser client.
+// The anon/publishable key is designed for client-side use with Row Level Security.
+// Never put a service_role key or OAuth client secret in this file.
 const authConfig = {
   supabaseUrl: "",
   supabaseAnonKey: ""
 };
+
 export default authConfig;
