@@ -9,7 +9,14 @@ In Supabase, open **Project Settings → API** and copy:
 - **Project URL**
 - **anon / public (publishable) key**
 
-Put both in the root `auth-config.js` file:
+Add these as **GitHub Actions repository variables** under **Settings → Secrets and variables → Actions → Variables**:
+
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY`
+
+The Pages workflow writes them into the browser's `auth-config.js` at build time. The anon/publishable key is public browser configuration; never use a `service_role` key.
+
+For local development, you can also put both in the root `auth-config.js` file:
 
 ```js
 const authConfig = {
@@ -53,7 +60,7 @@ Provider credentials belong in the Supabase dashboard, never in this GitHub repo
 
 ## 5. Test
 
-After publishing the updated `auth-config.js`:
+After adding the repository variables, run **Actions → Deploy OpenChess to GitHub Pages → Run workflow** (or push a commit). The workflow generates `auth-config.js` during the build. Then:
 
 1. Open the Pages site in a private browser window.
 2. Create an account using email and password.
