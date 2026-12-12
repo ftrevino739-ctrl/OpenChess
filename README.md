@@ -27,17 +27,16 @@ Open http://localhost:8000.
 
 The browser client is already integrated. To connect it to a real Supabase project:
 
-1. Create a project at https://supabase.com/.
-2. In Project Settings → API, copy the **Project URL** and the **anon/public (publishable) key**.
-3. Add repository Actions variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`; the Pages workflow injects them into `auth-config.js` at build time. For local testing, set the values in `auth-config.js`.
-4. Run `supabase/schema.sql` in the Supabase SQL Editor.
-5. In Authentication → URL Configuration, set the Site URL to `https://ftrevino739-ctrl.github.io/OpenChess/` and add that URL plus `http://localhost:8000/` to the allowed redirect URLs.
-6. Enable the providers you want in Authentication → Sign In / Providers. Each provider also needs its own OAuth client credentials in its provider console. Use the callback URL shown by Supabase in that provider's console.
-7. Save the changes and test email sign-up, email sign-in, and each enabled OAuth provider.
+1. Use the Supabase project URL and public publishable key in `auth-config.js` (already configured for the current project). Optionally set repository Actions variables `SUPABASE_URL` and `SUPABASE_ANON_KEY` to override them during deployment.
+2. Run `supabase/schema.sql` in the Supabase SQL Editor.
+3. In Authentication → URL Configuration, set the Site URL to `https://ftrevino739-ctrl.github.io/OpenChess/` and add that URL to the allowed redirect URLs.
+4. Enable each provider in Authentication → Sign In / Providers and save its OAuth client ID and client secret in Supabase.
+5. In each identity provider's developer console, add this exact Supabase callback URL: `https://beuxiqvrfgvbxxefuadr.supabase.co/auth/v1/callback`.
+6. Test email sign-up, email sign-in, and each configured OAuth provider.
 
 Do not publish a `service_role` key or an OAuth client secret. The Project URL and anon/publishable key are intended to be public when Row Level Security is enabled.
 
-**Connection status:** the application code and database schema are prepared, but this repository does not yet contain a project URL or anon/public key. OAuth provider credentials must also be supplied in the Supabase dashboard before those providers can sign in.
+**Connection status:** the browser client is configured with the supplied Supabase project URL and publishable key. OAuth will only complete after the selected provider is enabled and its client credentials and callback URL are configured in the provider console and Supabase dashboard.
 
 See [SUPABASE_SETUP.md](SUPABASE_SETUP.md) for the full setup checklist.
 
