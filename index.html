@@ -490,7 +490,7 @@ function readOAuthError(){
  const description=params.get('error_description')||hash.get('error_description');
  const code=params.get('error_code')||hash.get('error_code');
  const error=params.get('error')||hash.get('error');
- if(description||error){const message=[code,error,description].filter(Boolean).join(': ');authMessage('OAuth sign-in failed: '+decodeURIComponent(message.replace(/\\+/g,' ')),true);history.replaceState({},document.title,AUTH_REDIRECT_URL);return true}
+ if(description||error){const message=[code,error,description].filter(Boolean).join(': ');authMessage('OAuth sign-in failed: '+message,true);history.replaceState({},document.title,AUTH_REDIRECT_URL);return true}
  return false;
 }
 const returnedWithOAuthError=readOAuthError();
