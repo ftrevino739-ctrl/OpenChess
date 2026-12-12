@@ -65,7 +65,11 @@ jobs:
             ['Guest access removed', !/Continue as guest|guestEnter|guest:false/i.test(html)],
             ['GitHub call to action', /View on GitHub/],
             ['OpenChess description', /free, open-source chess game you can play right in your browser/],
-            ['Supabase browser integration', /createClient\(authConfig\.supabaseUrl,authConfig\.supabaseAnonKey\)/]
+            ['Supabase browser integration', /createClient\\(authConfig\\.supabaseUrl,authConfig\\.supabaseAnonKey/],
+            ['64-square wooden 3D board', /class="mini-board" aria-hidden="true">(?:<i aria-hidden="true"><\\/i>){64}/],
+            ['Floating 3D board animation', /@keyframes board-float/],
+            ['Floating 3D pawn animation', /@keyframes float/],
+            ['OAuth callback handling', /readOAuthError\\(\\)/]
           ];
           for (const [label, pattern] of required) {
             if (pattern instanceof RegExp ? !pattern.test(html) : !pattern) throw new Error('Missing: ' + label);
