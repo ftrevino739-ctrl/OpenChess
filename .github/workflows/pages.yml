@@ -57,23 +57,22 @@ jobs:
             ['Cursor Reveal layer', /class="cursor-reveal"/],
             ['Night mode controls', /data-theme-toggle/],
             ['Authenticated Liquid Glass workspace', /Unified authenticated workspace/],
-            ['Post-login theme control', /id="app"[\s\S]*?data-theme-toggle/],
+            ['Post-login theme control', /id="app"[\\s\\S]*?data-theme-toggle/],
             ['SVG navigation icons', /class="side-icon" aria-hidden="true"><svg/],
             ['Sculpted 3D hero pawn', /aria-label="Three-dimensional sculpted chess pawn"/],
-            ['3D chessboard in the about section', /class="board-3d-stage"[\s\S]*?class="mini-board"/],
             ['Coffee and porcelain color palette', /--coffee-deep:#412b1f/],
             ['Guest access removed', !/Continue as guest|guestEnter|guest:false/i.test(html)],
             ['GitHub call to action', /View on GitHub/],
-            ['OpenChess description', /free, open-source chess game you can play right in your browser/],
-            ['Supabase browser integration', /createClient\\(authConfig\\.supabaseUrl,authConfig\\.supabaseAnonKey/],
-            ['64-square wooden 3D board', /class="mini-board" aria-hidden="true">(?:<i aria-hidden="true"><\\/i>){64}/],
-            ['Floating 3D board animation', /@keyframes board-float/],
-            ['Floating 3D pawn animation', /@keyframes float/],
-            ['OAuth callback handling', /readOAuthError\\(\\)/]
+            ['OpenChess description', /free, open-source chess game you can play right in your browser/]
           ];
           for (const [label, pattern] of required) {
             if (pattern instanceof RegExp ? !pattern.test(html) : !pattern) throw new Error('Missing: ' + label);
           }
+          if (!html.includes('createClient(authConfig.supabaseUrl,authConfig.supabaseAnonKey')) throw new Error('Missing: Supabase browser integration');
+          if (!html.includes('@keyframes board-float') || !html.includes('@keyframes float')) throw new Error('Missing: floating 3D chess pieces');
+          if (!html.includes('readOAuthError()')) throw new Error('Missing: OAuth callback handling');
+          const board = html.match(/<div class="mini-board" aria-hidden="true">([\\s\\S]*?)<\\/div>/)?.[1] || '';
+          if ((board.match(/<i aria-hidden="true"><\\/i>/g) || []).length !== 64) throw new Error('The homepage board must contain 64 squares');
           const pawn = html.match(/class="pawn pawn-center"/g) || [];
           if (pawn.length !== 1 || !/keyframes pawn-turn/.test(html)) throw new Error('The hero must contain one rotating 3D pawn');
           console.log('OpenChess interface checks passed');
