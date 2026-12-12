@@ -42,11 +42,13 @@ jobs:
           node --input-type=module <<'NODE'
           import { readFileSync, writeFileSync } from 'node:fs';
           const html = readFileSync('index.html', 'utf8');
-          const match = html.match(/<script type="module">([\s\S]*?)<\/script>/);
-          if (!match) throw new Error('OpenChess module script was not found');
-          writeFileSync('/tmp/openchess.mjs', match[1]);
+          const matches = [...html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)];
+          if (!matches.length) throw new Error('OpenChess module scripts were not found');
+          for (const [index, match] of matches.entries()) {
+            writeFileSync('/tmp/openchess-' + index + '.mjs', match[1]);
+          }
           NODE
-          node --check /tmp/openchess.mjs
+          for file in /tmp/openchess-*.mjs; do node --check "$file"; done
       - name: Validate the OpenChess interface
         run: |
           node --input-type=module <<'NODE'
@@ -60,6 +62,10 @@ jobs:
             ['Post-login theme control', html.includes('id="app"') && html.slice(html.indexOf('id="app"')).includes('data-theme-toggle')],
             ['SVG navigation icons', /class="side-icon" aria-hidden="true"><svg/],
             ['Sculpted 3D hero pawn', /aria-label="Three-dimensional sculpted chess pawn"/],
+            ['WebGL pawn canvas', /id="pawn3d"/],
+            ['WebGL rotating wooden board', /id="board3d"/],
+            ['Three.js real 3D scenes', /three@0\\.160\\.0/],
+            ['GitHub icon and arrow CTA', /class="github-cta"[\\s\\S]*?View on GitHub[\\s\\S]*?cta-arrow/],
             ['Coffee and porcelain color palette', /--coffee-deep:#412b1f/],
             ['Guest access removed', !/Continue as guest|guestEnter|guest:false/i.test(html)],
             ['GitHub call to action', /View on GitHub/],
