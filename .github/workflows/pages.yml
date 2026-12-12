@@ -57,7 +57,7 @@ jobs:
           const css = readFileSync('styles.css', 'utf8');
           const count = (value) => html.split(value).length - 1;
           const required = [
-            ['external stylesheet linked', html.includes('./styles.css?v=20261212-10')],
+            ['external stylesheet linked', html.includes('./styles.css?v=20261212-11')],
             ['no inline style or visible CSS fragments', count('<style>') === 0 && !html.includes('48%,transparent 72%)} .pawn-wrap')],
             ['Google sign-in button', html.includes('data-provider="google"')],
             ['GitHub sign-in button', html.includes('data-provider="github"')],
@@ -74,6 +74,9 @@ jobs:
             ['Three.js board renderer', html.includes("makeRenderer(host,'board3d')")],
             ['wood and porcelain palette', css.includes('--coffee-deep:#412b1f')],
             ['3D pawn animation', css.includes('pawn-stage-float')],
+            ['guest entry buttons', html.includes('id="guestPlay"') && html.includes('id="guestPlayAuth"')],
+            ['guest mode launches practice setup', html.includes("enterApp(true)") && html.includes("revealSetup('computer')")],
+            ['scroll progress and 3D motion', html.includes('scrollProgress') && css.includes('scroll-lift') && css.includes('depth-arrive')],
             ['Supabase browser config', html.includes('auth-config.js')]
           ];
           for (const [label, passed] of required) if (!passed) throw new Error('Missing or invalid: ' + label);
