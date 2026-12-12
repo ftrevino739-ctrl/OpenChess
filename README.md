@@ -1,20 +1,20 @@
 # OpenChess
 
-OpenChess is a browser chess app with a clean, chess-first interface.
+OpenChess is an open-source chess project with a responsive browser interface.
 
-## Current features
+## Features
 
-- Legal chess moves, check/checkmate/draw detection, move history and board rotation.
-- Play against the local computer opponent at four search levels.
-- Bullet, blitz and rapid-style clocks, with increment support for 5+3.
-- A chess clock counts down continuously; the side to move is highlighted and turns red when that side is in check.
-- Guest profiles with a locally saved username.
-- Google, Apple, Microsoft, GitHub and Discord OAuth buttons, plus email/password account flows through Supabase Auth.
-- Private browser-to-browser game rooms through PeerJS.
+- Landing page with animated 3D-inspired chess pawn, scroll reveals and subtle hover depth.
+- Account entry screen, guest mode and Supabase authentication integration.
+- Google, Apple, Microsoft, GitHub and Discord provider buttons with brand icons.
+- Chessboard, legal moves, move history, board rotation and local computer opponent.
+- Difficulty selection and a list of grandmaster-inspired bot profiles with reference ratings.
+- Private peer-to-peer rooms without rating.
+- Bullet, blitz and rapid time controls.
 
 ## Run locally
 
-Serve the project through HTTP because the app uses JavaScript modules:
+Serve the root directory over HTTP:
 
 ```bash
 python -m http.server 8000
@@ -22,37 +22,27 @@ python -m http.server 8000
 
 Open http://localhost:8000.
 
-## Enable real accounts and social login
+## Accounts
 
-GitHub Pages is static hosting, so OAuth needs an external identity service. OpenChess uses Supabase Auth.
+GitHub Pages is static hosting. Real email and OAuth authentication requires Supabase:
 
-1. Create a Supabase project at https://supabase.com/.
-2. In Project Settings → API, copy the Project URL and the anon/public key.
-3. Put those two values in `auth-config.js` as `supabaseUrl` and `supabaseAnonKey`. The anon key is intended for browser use; never put a service-role key in this file.
-4. In Supabase Authentication → URL Configuration, add these redirect URLs:
-   - `https://ftrevino739-ctrl.github.io/OpenChess/`
-   - Your local development URL, such as `http://localhost:8000/`
-5. In Authentication → Providers, enable and configure Google, Apple, Azure (Microsoft), GitHub or Discord as needed. Each provider also needs its own OAuth app credentials and callback URL configured in that provider's developer console.
-6. Commit the configured `auth-config.js` to your public repository only if you are comfortable publishing the Supabase project URL and anon/public key. Never publish private OAuth client secrets or a service-role key.
+1. Create a project at https://supabase.com/.
+2. Copy the Project URL and anon/public key from Project Settings → API.
+3. Set `supabaseUrl` and `supabaseAnonKey` in `auth-config.js`.
+4. Add `https://ftrevino739-ctrl.github.io/OpenChess/` to Authentication → URL Configuration.
+5. Enable and configure the OAuth providers in Supabase. Each provider requires its own developer-console credentials and callback URL.
 
-Until Supabase is configured, users can continue as guests and save a display name in their browser. Guest names are local to that browser and are not globally unique.
+Never publish a Supabase service-role key or OAuth client secret. Guest profiles are stored in the current browser.
 
-## Online games
+## Online play and ratings
 
-Room-code games use PeerJS for peer-to-peer connections. Both players must keep the page open. This is a prototype, not a hosted matchmaking service; it does not yet include persistent accounts, friends, public matchmaking, rated games or a server-authoritative clock.
+Private rooms currently use PeerJS for peer-to-peer transport. This is not a server-authoritative matchmaking service. Rated matchmaking, persistent ratings and Elo updates require a backend and are not yet active. Grandmaster profiles are local computer opponents with reference ratings, not official Chess.com bots or exact replicas of those players.
 
-## Deploy
+## Deployment
 
-GitHub Actions publishes the root directory to GitHub Pages when changes are pushed to `main`. The published app is:
+GitHub Pages publishes the root directory from the `main` branch.
 
 https://ftrevino739-ctrl.github.io/OpenChess/
-
-## Technology
-
-- chess.js for chess rules and legal move validation
-- PeerJS for peer-to-peer game transport
-- Supabase Auth for optional external account authentication
-- Native HTML, CSS and JavaScript modules
 
 ## License
 
