@@ -57,7 +57,7 @@ jobs:
           const css = readFileSync('styles.css', 'utf8');
           const count = (value) => html.split(value).length - 1;
           const required = [
-            ['external stylesheet linked', html.includes('./styles.css?v=20261213-16')],
+            ['external stylesheet linked', html.includes('./styles.css?v=20261213-17')],
             ['no inline style or visible CSS fragments', count('<style>') === 0 && !html.includes('48%,transparent 72%)} .pawn-wrap')],
             ['Google sign-in button', html.includes('data-provider="google"')],
             ['GitHub sign-in button', html.includes('data-provider="github"')],
@@ -84,7 +84,11 @@ jobs:
             ['mobile layout and board fit', css.includes('OPENCHESS MOBILE REFINEMENT') && css.includes('.game-main{width:100%') && css.includes('.app-main{display:block')],
             ['Apple-inspired entry and scroll motion', css.includes('@keyframes oc-enter') && css.includes('@keyframes oc-scroll-reveal') && css.includes('animation-timeline:view()')],
             ['landing chessboard background', css.includes('#landing:before') && css.includes('repeating-conic-gradient')],
-            ['king cross has safe camera framing', html.includes('camera.position.set(0,.42,7.65)') && html.includes('cross.position.set(0,1.10,0)') && html.includes('const horizontal=new THREE.Mesh(new THREE.CapsuleGeometry')]
+            ['king cross has safe camera framing', html.includes('camera.position.set(0,.42,7.65)') && html.includes('cross.position.set(0,1.10,0)') && html.includes('const horizontal=new THREE.Mesh(new THREE.CapsuleGeometry')],
+            ['king backdrop leaves a clear crown halo', css.includes('radial-gradient(ellipse 430px 390px at 76% 15%') && css.includes('.hero-stage:before')],
+            ['board themes and customization controls', html.includes('id="boardTheme"') && html.includes('value="walnut"') && html.includes('value="forest"') && html.includes('value="slate"') && html.includes('value="classic"')],
+            ['move sounds and animation preferences', html.includes('function playMoveSound') && html.includes('id="moveAnimation"') && html.includes('id="moveSounds"') && css.includes('@keyframes piece-arrive')],
+            ['post-game feedback card', html.includes('function showGameResult()') && html.includes('id="gameResult"') && html.includes('Review move list')]
           ];
           for (const [label, passed] of required) if (!passed) throw new Error('Missing or invalid: ' + label);
           console.log('OpenChess checks passed: external CSS, Google/GitHub only, wooden king, landing chessboard and 3D board.');
