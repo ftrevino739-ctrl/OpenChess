@@ -982,3 +982,45 @@ html[data-theme=dark] #landing:before{opacity:.42;background-image:linear-gradie
 html[data-theme=dark] #landing:after{opacity:.12}
 html[data-theme=dark] .stage-chip{background:rgba(43,31,22,.86);border-color:rgba(197,154,99,.25);color:#d7c3ac}
 @media(max-width:760px){.pawn-wrap{height:350px;width:min(100%,290px)}.stage-glow{width:300px;height:300px}}
+
+
+/* Clear the hero's king silhouette: the checker pattern deliberately fades out
+   around the crown instead of competing with the cross and wood details. */
+#landing:before{opacity:.34;mask-image:radial-gradient(ellipse 430px 390px at 76% 15%,transparent 0 58%,#000 84%)}
+#landing:after{opacity:.11;mask-image:radial-gradient(ellipse 430px 390px at 76% 15%,transparent 0 58%,#000 84%)}
+.hero-stage{isolation:isolate}
+.hero-stage:before{content:"";position:absolute;z-index:0;inset:5% 0 0;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 52% 47%,rgba(250,244,234,.96) 0%,rgba(250,244,234,.76) 34%,rgba(250,244,234,0) 70%)}
+.hero-stage>.stage-glow,.hero-stage>.ring{z-index:1}
+.hero-stage>.pawn-wrap{z-index:2}
+.hero-stage>.stage-chip{z-index:3}
+html[data-theme=dark] .hero-stage:before{background:radial-gradient(ellipse at 52% 47%,rgba(47,33,23,.96) 0%,rgba(47,33,23,.76) 34%,rgba(47,33,23,0) 70%)}
+
+/* Board presentation controls and restrained Chess.com-inspired feedback. */
+.board-settings{display:grid;gap:11px}
+.board-settings h3{margin-bottom:1px}
+.setting-row,.setting-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:#657064}
+.setting-row select{max-width:132px;border:1px solid var(--line);border-radius:8px;padding:8px 9px;background:#f8f8f5;color:#39463a;font-size:11px}
+.setting-toggle input{accent-color:#66866b;width:16px;height:16px}
+.board[data-board-theme="walnut"] .sq.light{background:#f1e4d1}
+.board[data-board-theme="walnut"] .sq.dark{background:#916b4d}
+.board[data-board-theme="forest"] .sq.light{background:#e5eadc}
+.board[data-board-theme="forest"] .sq.dark{background:#718c70}
+.board[data-board-theme="slate"] .sq.light{background:#e1e5e8}
+.board[data-board-theme="slate"] .sq.dark{background:#71818e}
+.board[data-board-theme="classic"] .sq.light{background:#f0f0e7}
+.board[data-board-theme="classic"] .sq.dark{background:#829b80}
+.board.animate-moves .sq.last .piece{animation:piece-arrive .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes piece-arrive{0%{transform:scale(.78);opacity:.55}75%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.game-result-card{padding:16px;margin:0 0 12px;border:1px solid rgba(157,123,83,.22);border-radius:14px;background:linear-gradient(145deg,#fffaf2,#f1e5d5);box-shadow:0 12px 30px rgba(73,48,28,.08);display:grid;gap:6px}
+.game-result-card .result-kicker{font-size:9px;letter-spacing:.15em;font-weight:800;color:#9a7957}
+.game-result-card strong{font:700 20px Manrope, sans-serif;color:#4d3524}
+.game-result-card>span:not(.result-kicker){font-size:11px;color:#806c58}
+.game-result-card .btn{justify-self:start;margin-top:4px}
+.win-sparkles{position:absolute;z-index:8;top:18%;left:50%;transform:translateX(-50%);font-size:30px;letter-spacing:16px;color:#c69a5d;pointer-events:none;animation:sparkle-rise 1.7s ease-out forwards}
+@keyframes sparkle-rise{0%{opacity:0;translate:0 20px}20%{opacity:1}100%{opacity:0;translate:0 -65px}}
+html[data-theme=dark] .setting-row,html[data-theme=dark] .setting-toggle{color:#c8b39d}
+html[data-theme=dark] .setting-row select{background:#2a1d15;color:#ead8c3;border-color:#59412e}
+html[data-theme=dark] .game-result-card{background:linear-gradient(145deg,#34251a,#241910);border-color:#5b432e}
+html[data-theme=dark] .game-result-card strong{color:#f0ddc6}
+html[data-theme=dark] .game-result-card>span:not(.result-kicker){color:#c2a88d}
+@media(max-width:720px){.hero-stage:before{inset:8% -8% 0}.game-result-card{padding:13px}}
