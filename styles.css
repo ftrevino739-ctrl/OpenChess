@@ -901,3 +901,50 @@ html[data-theme=dark] .play-grid-primary .play-card.selected:after{color:#e1b98e
 @media(max-width:900px){.play-grid-primary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.play-heading{align-items:flex-start;flex-direction:column;margin-bottom:20px;padding-bottom:17px}.play-heading h1{font-size:clamp(27px,7vw,35px)}.play-heading-note{margin:0}.play-grid-primary{grid-template-columns:1fr;gap:12px}.play-grid-primary .play-card{min-height:205px;padding:21px}.play-grid-primary .play-card .pc-icon{margin-bottom:20px}}
 @media(prefers-reduced-motion:reduce){.play-grid-primary .play-card,.play-grid-primary .play-card:after,.play-grid-primary .play-card .pc-icon{transition:none!important}#landing .hero-copy,#landing .hero-stage,#landing .quick-ribbon-inner,#landing .auth-layout,#landing .feature-grid,#landing .about-grid,#landing .feature-card{animation:none!important}}
+
+
+/* OPENCHESS 2026 — richer editorial landing and tactile chess surfaces */
+:root{--oc-walnut:#4b2e1d;--oc-brass:#b58a58;--oc-cream:#f7f0e6;--oc-ink:#30251e}
+#landing{background:radial-gradient(ellipse at 76% 10%,rgba(211,177,135,.18),transparent 35%),linear-gradient(180deg,#fbf8f2 0%,#f4ece1 52%,#fbf8f2 100%)}
+.hero{min-height:min(790px,calc(100svh - 74px));align-items:center}
+.hero-copy{max-width:610px}
+.hero h1{font-size:clamp(54px,7vw,88px);line-height:.99;letter-spacing:-.075em}
+.hero h1 span{background:linear-gradient(105deg,#9b6941 8%,#d0a36e 46%,#765035 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy>p{max-width:52ch;font-size:16px;line-height:1.85;color:#77695b}
+.hero-stage{filter:drop-shadow(0 35px 40px rgba(77,48,27,.12))}
+.stage-glow{background:radial-gradient(ellipse,rgba(201,159,111,.28),transparent 68%)}
+.topbar{backdrop-filter:blur(24px) saturate(1.4);background:rgba(250,247,241,.78);border-bottom:1px solid rgba(125,91,61,.1)}
+.quick-ribbon-inner{background:rgba(255,252,247,.78);border:1px solid rgba(156,119,82,.16);box-shadow:0 22px 70px rgba(76,48,28,.07),inset 0 1px #fff}
+.section{padding-top:clamp(78px,10vw,132px);padding-bottom:clamp(78px,10vw,132px)}
+.section-heading h2,.about-copy h2,.auth-intro h2{letter-spacing:-.055em}
+.feature-card{border:1px solid rgba(147,111,76,.15);background:linear-gradient(145deg,rgba(255,253,249,.96),rgba(241,231,216,.76));box-shadow:0 18px 50px rgba(77,50,30,.055),inset 0 1px #fff;border-radius:25px;transition:transform .55s cubic-bezier(.2,.75,.2,1),box-shadow .55s,border-color .4s}
+.feature-card:hover{transform:translateY(-8px);box-shadow:0 28px 65px rgba(77,50,30,.11);border-color:rgba(181,138,88,.42)}
+.auth-card{border:1px solid rgba(163,124,84,.2);box-shadow:0 28px 90px rgba(67,43,26,.1),inset 0 1px #fff}
+.about-art{filter:drop-shadow(0 30px 35px rgba(63,39,22,.17))}
+.footer{border-top:1px solid rgba(125,91,61,.12)}
+/* The live board uses a layered walnut/parchment finish rather than flat blocks. */
+.board{padding:5px!important;border:7px solid #57351f!important;border-radius:13px!important;background:linear-gradient(135deg,#a8784b,#3d2417 42%,#b17c4b)!important;box-shadow:0 22px 48px rgba(44,27,17,.24),inset 0 1px 2px #f5d5a66b,0 3px 0 #2c1a11!important;overflow:hidden}
+.sq{position:relative!important;isolation:isolate;overflow:hidden;border:0!important}
+.sq.light{background:linear-gradient(145deg,#f1dfc3,#dfc19b 60%,#d5b48b)!important}
+.sq.dark{background:linear-gradient(145deg,#805333,#674127 58%,#54331f)!important}
+.sq.light:after,.sq.dark:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.17;pointer-events:none;background:repeating-linear-gradient(7deg,transparent 0 8px,rgba(103,64,34,.16) 9px,transparent 10px 17px)}
+.sq.last:before{inset:0!important;background:rgba(218,177,93,.34)!important;box-shadow:inset 0 0 0 2px rgba(153,105,44,.28)}
+.sq.selected{box-shadow:inset 0 0 0 4px rgba(226,178,83,.85)!important}
+.sq .piece{z-index:2;display:grid;place-items:center;font-family:"DejaVu Sans",serif;font-size:clamp(30px,5.1vw,54px);line-height:1;transform:translateY(-2px);filter:drop-shadow(0 3px 2px rgba(32,19,11,.34));transition:transform .18s ease,filter .18s ease}
+.sq:hover .piece{transform:translateY(-4px) scale(1.045);filter:drop-shadow(0 6px 3px rgba(32,19,11,.35))}
+.sq .piece[style*="255"]{color:#fff5df!important;-webkit-text-stroke:1px #987d5d;text-shadow:0 1px 0 #fff,0 3px 1px #8b765d,0 5px 7px #2c1b1280!important}
+.sq .piece[style*="32"]{color:#302016!important;-webkit-text-stroke:.7px #c49a6b;text-shadow:0 1px 0 #e3cba8,0 4px 5px #160d09a8!important}
+.playerbar{background:linear-gradient(110deg,rgba(255,252,246,.94),rgba(239,226,209,.8));border:1px solid rgba(143,105,70,.15);border-radius:15px;box-shadow:0 8px 25px rgba(58,37,23,.06)}
+.timer{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.game-panel{border:1px solid rgba(143,105,70,.16);border-radius:17px;box-shadow:0 12px 32px rgba(58,37,23,.055),inset 0 1px #fff}
+.bot-choice{border:1px solid rgba(148,111,76,.17);border-radius:15px;background:linear-gradient(145deg,#fffdf9,#f0e4d4);transition:transform .25s,border-color .25s,box-shadow .25s}
+.bot-choice:hover,.bot-choice.selected{transform:translateY(-2px);border-color:#b58a58;box-shadow:0 10px 24px rgba(76,48,28,.1)}
+#gameStatus{font-weight:650}
+html[data-theme=dark] #landing{background:radial-gradient(ellipse at 76% 10%,rgba(153,108,67,.16),transparent 35%),linear-gradient(180deg,#19130f,#211810 55%,#19130f)}
+html[data-theme=dark] .topbar{background:rgba(28,21,16,.82);border-color:#443224}
+html[data-theme=dark] .feature-card,html[data-theme=dark] .auth-card{background:linear-gradient(145deg,#302319,#211811);border-color:#503a29;box-shadow:0 20px 55px #0003,inset 0 1px #ffffff0a}
+html[data-theme=dark] .board{border-color:#382317!important;background:linear-gradient(135deg,#8b5a35,#2b1a11 42%,#875431)!important}
+html[data-theme=dark] .playerbar,html[data-theme=dark] .game-panel{background:linear-gradient(145deg,#302319,#211811);border-color:#503a29}
+html[data-theme=dark] .bot-choice{background:linear-gradient(145deg,#38291d,#261b13);border-color:#59432e;color:#f1e0cc}
+@media(max-width:760px){.hero{min-height:auto;padding-top:110px}.hero h1{font-size:clamp(48px,13vw,68px)}.section{padding-block:76px}.board{border-width:4px!important;padding:3px!important}.sq .piece{font-size:clamp(27px,8.5vw,45px)}}
+@media(prefers-reduced-motion:reduce){.feature-card,.sq .piece,.bot-choice{transition:none!important}}
