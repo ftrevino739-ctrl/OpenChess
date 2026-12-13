@@ -57,7 +57,7 @@ jobs:
           const css = readFileSync('styles.css', 'utf8');
           const count = (value) => html.split(value).length - 1;
           const required = [
-            ['external stylesheet linked', html.includes('./styles.css?v=20261213-15')],
+            ['external stylesheet linked', html.includes('./styles.css?v=20261213-16')],
             ['no inline style or visible CSS fragments', count('<style>') === 0 && !html.includes('48%,transparent 72%)} .pawn-wrap')],
             ['Google sign-in button', html.includes('data-provider="google"')],
             ['GitHub sign-in button', html.includes('data-provider="github"')],
@@ -65,12 +65,12 @@ jobs:
             ['one pawn host', count('class="pawn-wrap"') === 1],
             ['one board host', count('class="board-3d-stage"') === 1],
             ['six crisp inline feature illustrations', count('class="feature-icon feature-icon-') === 6 && count('<svg viewBox="0 0 96 96"') === 6],
-            ['detailed wooden king with crown and cross', html.includes('Animated three-dimensional carved walnut king with a crown and cross') && html.includes('crownBand') && html.includes('new THREE.CapsuleGeometry')],
+            ['detailed wooden king with crown and cross', html.includes('Animated three-dimensional carved walnut king with a crown and cross') && html.includes('crownBand') && html.includes('new THREE.CapsuleGeometry') && html.includes('camera.position.set(0,.42,7.65)')],
             ['quick highlights ribbon', html.includes('class="quick-ribbon"') && count('class="quick-item"') === 3],
             ['six upgraded inline SVG icons', count('class="feature-icon feature-icon-') === 6 && count('<svg viewBox="0 0 96 96"') === 6],
             ['no fallback pawn markup', !html.includes('pawn-fallback') && !html.includes('pawn-center')],
             ['no fallback board markup', !html.includes('mini-board') && !html.includes('board-3d-base')],
-            ['Three.js king renderer', html.includes("makeRenderer(host,'pawn3d')") && html.includes('function setupPawn()') && html.includes('crownBand')],
+            ['Three.js king renderer', html.includes("makeRenderer(host,'pawn3d')") && html.includes('function setupPawn()') && html.includes('crownBand') && html.includes('camera.position.set(0,.42,7.65)')],
             ['Three.js board renderer', html.includes("makeRenderer(host,'board3d')")],
             ['wood and porcelain palette', css.includes('--coffee-deep:#412b1f')],
             ['3D hero animation', css.includes('pawn-stage-float') || css.includes('pawn-wrap')],
@@ -83,7 +83,8 @@ jobs:
             ['sculpted horse and detailed 3D pieces', html.includes('new THREE.ExtrudeGeometry(horse') && html.includes('crownBand') && html.includes('manePath')],
             ['mobile layout and board fit', css.includes('OPENCHESS MOBILE REFINEMENT') && css.includes('.game-main{width:100%') && css.includes('.app-main{display:block')],
             ['Apple-inspired entry and scroll motion', css.includes('@keyframes oc-enter') && css.includes('@keyframes oc-scroll-reveal') && css.includes('animation-timeline:view()')],
-            ['landing chessboard background', css.includes('#landing:before') && css.includes('repeating-conic-gradient')]
+            ['landing chessboard background', css.includes('#landing:before') && css.includes('repeating-conic-gradient')],
+            ['king cross has safe camera framing', html.includes('camera.position.set(0,.42,7.65)') && html.includes('cross.position.set(0,1.10,0)') && html.includes('const horizontal=new THREE.Mesh(new THREE.CapsuleGeometry')]
           ];
           for (const [label, passed] of required) if (!passed) throw new Error('Missing or invalid: ' + label);
           console.log('OpenChess checks passed: external CSS, Google/GitHub only, wooden king, landing chessboard and 3D board.');
