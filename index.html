@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=20261213-14">
+<link rel="stylesheet" href="./styles.css?v=20261213-15">
 
 </head>
 <body>
@@ -16,7 +16,7 @@
 <div id="landing">
 <header class="topbar"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5.5a8 8 0 0 0-8 8c0 3.2 1.9 5.9 4.6 7.2L17 27h14l-3.6-6.3A8 8 0 0 0 24 5.5Z" fill="currentColor"/><path d="M17 29h14l3.2 7H13.8l3.2-7ZM12 39h24v3H12z" fill="currentColor"/></svg></span>OpenChess</a><nav class="top-links"><a href="#features">Features</a><a href="#about">About</a><a href="https://github.com/ftrevino739-ctrl/OpenChess" target="_blank" rel="noreferrer">GitHub</a></nav><div class="top-actions"><button class="theme-switch" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-switch-track"><svg class="switch-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 1.8v2.1M12 20.1v2.1M1.8 12h2.1M20.1 12h2.1M4.8 4.8l1.5 1.5m11.4 11.4 1.5 1.5m0-14.4-1.5 1.5M6.3 17.7l-1.5 1.5"/></svg><svg class="switch-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 15.3A8.2 8.2 0 0 1 8.7 4.5 8.8 8.8 0 1 0 19.5 15.3Z"/></svg><span class="theme-switch-thumb"></span></span></button><a class="btn btn-soft" href="#account">Sign in</a><a class="btn btn-primary" href="#account">Create account</a></div></header>
 <section class="hero"><div class="hero-copy"><div class="eyebrow"><i></i> OPEN-SOURCE CHESS</div><h1>Open chess.<br><span>Better together.</span></h1><p>OpenChess is a free, open-source chess game you can play right in your browser. Challenge friends in private rooms, practice against the computer, and help make the game better with the community.</p><div class="hero-buttons"><a class="btn btn-primary" href="#account">Play OpenChess</a><a class="btn btn-soft" href="#features">Explore features</a><button class="btn btn-guest" id="guestPlay" type="button">Play as guest <span aria-hidden="true">↗</span></button></div></div>
-<div class="hero-stage"><div class="stage-glow"></div><div class="ring"></div><div class="ring r2"></div><div class="pawn-wrap" aria-label="Animated three-dimensional wooden chess pawn"></div><div class="stage-chip chip-one"><span class="stage-chip-mark">♜</span><span><b>Classic chess, reimagined</b>Warm wood. A fresh board.</span></div><div class="stage-chip chip-two"><span class="stage-chip-mark">✦</span><span><b>Made to be played</b>Practice, connect, improve.</span></div></div></section>
+<div class="hero-stage"><div class="stage-glow"></div><div class="ring"></div><div class="ring r2"></div><div class="pawn-wrap" aria-label="Animated three-dimensional carved walnut king with a crown and cross"></div><div class="stage-chip chip-one"><span class="stage-chip-mark">♜</span><span><b>Classic chess, reimagined</b>Warm wood. A fresh board.</span></div><div class="stage-chip chip-two"><span class="stage-chip-mark">✦</span><span><b>Made to be played</b>Practice, connect, improve.</span></div></div></section>
 <section class="quick-ribbon" aria-label="OpenChess highlights">
  <div class="quick-ribbon-inner">
   <div class="quick-item"><span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M8 5V3.5M16 5V3.5M7.5 11h9M7.5 15h5"/></svg></span><span><b>Private rooms</b><small>Invite a friend to play</small></span></div>
@@ -248,46 +248,63 @@ function wood(color,roughness=.23){return new THREE.MeshPhysicalMaterial({color,
 function setupPawn(){
  const host=document.querySelector('.pawn-wrap');if(!host)return;
  const scene=new THREE.Scene();
- const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,.98,6.25);camera.lookAt(0,.08,0);
+ const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,1.08,6.5);camera.lookAt(0,.03,0);
  const renderer=makeRenderer(host,'pawn3d');
- scene.add(new THREE.HemisphereLight(0xffead5,0x392315,2.25));
- const key=new THREE.DirectionalLight(0xffedda,4.8);key.position.set(-4,7,6);scene.add(key);
- const fill=new THREE.DirectionalLight(0xd7e5ff,1.25);fill.position.set(4,2,4);scene.add(fill);
- const rim=new THREE.PointLight(0xffc98c,34,16);rim.position.set(2,3,-4);scene.add(rim);
- const pawn=new THREE.Group();scene.add(pawn);
- const walnut=new THREE.MeshPhysicalMaterial({color:0x89502c,roughness:.27,metalness:0,clearcoat:.72,clearcoatRoughness:.2});
- const darkWalnut=new THREE.MeshPhysicalMaterial({color:0x482817,roughness:.3,clearcoat:.45});
- const polishedEdge=new THREE.MeshPhysicalMaterial({color:0xb47a4a,roughness:.2,clearcoat:1});
- // One continuous turned-wood profile: the foot, circular rim, stem and head are a single mesh.
- const profile=[[0,0],[.53,0],[.67,.025],[.72,.065],[.735,.12],[.71,.17],[.65,.205],[.54,.225],[.43,.27],[.34,.37],[.29,.52],[.255,.78],[.235,1.04],[.25,1.22],[.31,1.36],[.43,1.43],[.52,1.52],[.55,1.62],[.52,1.72],[.44,1.81],[.32,1.87],[.18,1.91],[0,1.92]];
- const body=new THREE.Mesh(new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),160),walnut);body.position.y=-.96;body.castShadow=true;body.receiveShadow=true;pawn.add(body);
- // Fine concentric inlay lines sit directly on the integral base, never as a detached disc.
- for(const y of [-.785,-.805]){
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(.68,.012,12,128),polishedEdge);ring.rotation.x=Math.PI/2;ring.position.y=y;pawn.add(ring);
+ scene.add(new THREE.HemisphereLight(0xffead5,0x392315,2.35));
+ const key=new THREE.DirectionalLight(0xffedda,5.1);key.position.set(-4,7,6);scene.add(key);
+ const fill=new THREE.DirectionalLight(0xd7e5ff,1.15);fill.position.set(4,2,4);scene.add(fill);
+ const rim=new THREE.PointLight(0xffc98c,38,16);rim.position.set(2,3,-4);scene.add(rim);
+ const king=new THREE.Group();scene.add(king);
+ const walnut=new THREE.MeshPhysicalMaterial({color:0x89502c,roughness:.24,metalness:0,clearcoat:.88,clearcoatRoughness:.14});
+ const darkWalnut=new THREE.MeshPhysicalMaterial({color:0x482817,roughness:.29,clearcoat:.58});
+ const polishedEdge=new THREE.MeshPhysicalMaterial({color:0xb47a4a,roughness:.19,metalness:.12,clearcoat:1});
+ const antiqueGold=new THREE.MeshPhysicalMaterial({color:0xc59a5b,roughness:.23,metalness:.68,clearcoat:.8});
+ // Hand-turned king body: broad weighted foot, elegant neck, shoulders and a raised crown drum.
+ const profile=[[0,0],[.53,0],[.67,.025],[.72,.065],[.735,.12],[.71,.17],[.65,.205],[.54,.225],[.43,.27],[.34,.37],[.29,.52],[.255,.78],[.245,1.02],[.27,1.19],[.35,1.32],[.46,1.39],[.51,1.45],[.52,1.52],[.49,1.58],[.43,1.61],[.42,1.68],[.45,1.73],[.45,1.79],[.39,1.83],[.3,1.85],[0,1.85]];
+ const body=new THREE.Mesh(new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),192),walnut);
+ body.position.y=-.96;body.castShadow=true;body.receiveShadow=true;king.add(body);
+ // Crown bands, a narrow gold reveal and fine turned details.
+ for(const [radius,tube,y,mat] of [
+  [.68,.012,-.84,polishedEdge],[.705,.016,-.79,darkWalnut],
+  [.31,.012,.39,polishedEdge],[.275,.009,.47,darkWalnut],[.245,.008,.52,polishedEdge],
+  [.445,.018,.66,antiqueGold],[.445,.014,.79,polishedEdge]
+ ]){const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,12,144),mat);ring.rotation.x=Math.PI/2;ring.position.y=y;ring.castShadow=true;king.add(ring);}
+ // Raised crown rim with alternating rounded merlons, all in matching polished walnut.
+ const crownY=.89, crownRadius=.39;
+ const crownRim=new THREE.Mesh(new THREE.TorusGeometry(crownRadius,.052,20,144),darkWalnut);
+ crownRim.rotation.x=Math.PI/2;crownRim.position.y=crownY; crownRim.castShadow=true;king.add(crownRim);
+ for(let i=0;i<8;i++){
+  const angle=i*Math.PI/4, radius=.385;
+  const merlon=new THREE.Mesh(new THREE.CylinderGeometry(.064,.09,.22,32,1),walnut);
+  merlon.position.set(Math.cos(angle)*radius,1.055,Math.sin(angle)*radius);
+  merlon.rotation.z=-Math.cos(angle)*.12;merlon.rotation.x=Math.sin(angle)*.12;
+  merlon.castShadow=true;king.add(merlon);
+  const cap=new THREE.Mesh(new THREE.SphereGeometry(.064,24,16),polishedEdge);
+  cap.position.set(Math.cos(angle)*radius,1.17,Math.sin(angle)*radius);cap.scale.set(1,.72,1);king.add(cap);
  }
- const baseBand=new THREE.Mesh(new THREE.TorusGeometry(.705,.018,14,128),darkWalnut);baseBand.rotation.x=Math.PI/2;baseBand.position.y=-.84;pawn.add(baseBand);
- // Subtle wood-grain rings and a satin highlight give the turned surface depth.
- for(let i=0;i<5;i++){
-  const y=-.48+i*.19,r=.29-i*.018;
-  const line=new THREE.Mesh(new THREE.TorusGeometry(r,.006,8,96),polishedEdge);line.rotation.x=Math.PI/2;line.position.y=y;pawn.add(line);
+ // The king's unmistakable cross: a sculpted vertical finial and a softly rounded crossbar.
+ const cross=new THREE.Group();cross.position.set(0,1.27,0);king.add(cross);
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.047,.065,.34,32),antiqueGold);stem.position.y=.12;stem.castShadow=true;cross.add(stem);
+ const orb=new THREE.Mesh(new THREE.SphereGeometry(.072,32,24),antiqueGold);orb.position.y=.29;cross.add(orb);
+ const vertical=new THREE.Mesh(new THREE.CapsuleGeometry(.045,.25,8,20),antiqueGold);vertical.position.y=.48;vertical.castShadow=true;cross.add(vertical);
+ const horizontal=new THREE.Mesh(new THREE.CapsuleGeometry(.042,.2,8,20),antiqueGold);horizontal.rotation.z=Math.PI/2;horizontal.position.y=.48;horizontal.castShadow=true;cross.add(horizontal);
+ // Subtle concentric grain/inlay at the foot and shoulder catches the warm studio light.
+ for(let i=0;i<6;i++){
+  const y=-.48+i*.17,r=.29-i*.014;
+  const line=new THREE.Mesh(new THREE.TorusGeometry(r,.0055,8,112),polishedEdge);
+  line.rotation.x=Math.PI/2;line.position.y=y;king.add(line);
  }
- // A pair of fine turned collars define the shoulder and neck like a hand-finished heirloom piece.
- for(const [radius,tube,y,material] of [[.315,.012,.39,polishedEdge],[.275,.009,.47,darkWalnut],[.245,.008,.52,polishedEdge]]){
-  const collar=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,10,120),material);
-  collar.rotation.x=Math.PI/2;collar.position.y=y;pawn.add(collar);
- }
- pawn.scale.setScalar(1.12);
+ king.scale.setScalar(1.08);
  function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
  new ResizeObserver(resize).observe(host);resize();
- const canvas=renderer.domElement;
- canvas.style.touchAction='pan-y';canvas.style.cursor='grab';
+ const canvas=renderer.domElement;canvas.style.touchAction='pan-y';canvas.style.cursor='grab';
  let dragging=false,lastX=0,lastY=0,dragYaw=0,targetTilt=-.06;
  canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing'});
  canvas.addEventListener('pointermove',e=>{if(!dragging)return;dragYaw+=(e.clientX-lastX)*.012;targetTilt=Math.max(-.22,Math.min(.16,targetTilt+(e.clientY-lastY)*.002));lastX=e.clientX;lastY=e.clientY});
- const releasePawn=()=>{dragging=false;canvas.style.cursor='grab'};
- canvas.addEventListener('pointerup',releasePawn);canvas.addEventListener('pointercancel',releasePawn);canvas.addEventListener('lostpointercapture',releasePawn);
+ const releaseKing=()=>{dragging=false;canvas.style.cursor='grab'};
+ canvas.addEventListener('pointerup',releaseKing);canvas.addEventListener('pointercancel',releaseKing);canvas.addEventListener('lostpointercapture',releaseKing);
  const clock=new THREE.Clock();
- renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();if(!reduceMotion){pawn.rotation.y+=(((t/22)*Math.PI*2+dragYaw)-pawn.rotation.y)*.045;pawn.rotation.x+=(targetTilt-pawn.rotation.x)*.07;pawn.position.y=Math.sin(t*.72)*.045;key.position.x=-4+Math.sin(t*.22)*.65;rim.position.x=2+Math.cos(t*.3)*.4;}else{pawn.rotation.y=dragYaw;pawn.rotation.x=targetTilt}renderer.render(scene,camera)});
+ renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();if(!reduceMotion){king.rotation.y+=(((t/22)*Math.PI*2+dragYaw)-king.rotation.y)*.045;king.rotation.x+=(targetTilt-king.rotation.x)*.07;king.position.y=Math.sin(t*.72)*.045;key.position.x=-4+Math.sin(t*.22)*.65;rim.position.x=2+Math.cos(t*.3)*.4;}else{king.rotation.y=dragYaw;king.rotation.x=targetTilt}renderer.render(scene,camera)});
 }
 function setupBoard(){
  const host=document.querySelector('.board-3d-stage');if(!host)return;
