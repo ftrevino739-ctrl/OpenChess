@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=20261213-16">
+<link rel="stylesheet" href="./styles.css?v=20261213-17">
 
 </head>
 <body>
@@ -108,8 +108,7 @@ function showGameResult(){
  const title=game.isCheckmate()?(won?'Victory':'Checkmate'):'Game drawn';
  const card=document.createElement('div');card.id='gameResult';card.className='game-result-card';
  card.innerHTML='<span class="result-kicker">GAME COMPLETE</span><strong>'+title+'</strong><span>'+game.history().length+' half-moves played</span><button type="button" class="btn btn-soft" id="reviewMoves">Review move list</button>';
- $('game-aside')?.prepend(card);
- if(!document.querySelector('.game-aside'))$('gameStatus').insertAdjacentElement('afterend',card);
+ document.querySelector('.game-aside')?.prepend(card);
  $('reviewMoves')?.addEventListener('click',()=>$('moveList')?.scrollIntoView({behavior:'smooth',block:'center'}));
  if(won){const conf=document.createElement('div');conf.className='win-sparkles';conf.setAttribute('aria-hidden','true');conf.textContent='✦  ✧  ✦  ✧  ✦';$('gameView').append(conf);setTimeout(()=>conf.remove(),1800)}
 }
