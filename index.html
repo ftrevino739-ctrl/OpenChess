@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=20261213-15">
+<link rel="stylesheet" href="./styles.css?v=20261213-16">
 
 </head>
 <body>
@@ -248,63 +248,79 @@ function wood(color,roughness=.23){return new THREE.MeshPhysicalMaterial({color,
 function setupPawn(){
  const host=document.querySelector('.pawn-wrap');if(!host)return;
  const scene=new THREE.Scene();
- const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,1.08,6.5);camera.lookAt(0,.03,0);
+ // Reframed with generous headroom so the entire cross remains inside the canvas.
+ const camera=new THREE.PerspectiveCamera(35,1,.1,100);
+ camera.position.set(0,.42,7.65);camera.lookAt(0,.38,0);
  const renderer=makeRenderer(host,'pawn3d');
- scene.add(new THREE.HemisphereLight(0xffead5,0x392315,2.35));
- const key=new THREE.DirectionalLight(0xffedda,5.1);key.position.set(-4,7,6);scene.add(key);
- const fill=new THREE.DirectionalLight(0xd7e5ff,1.15);fill.position.set(4,2,4);scene.add(fill);
- const rim=new THREE.PointLight(0xffc98c,38,16);rim.position.set(2,3,-4);scene.add(rim);
+ scene.add(new THREE.HemisphereLight(0xffead5,0x392315,2.15));
+ const key=new THREE.DirectionalLight(0xffedda,4.6);key.position.set(-4,7,6);scene.add(key);
+ const fill=new THREE.DirectionalLight(0xd7e5ff,1.05);fill.position.set(4,2,4);scene.add(fill);
+ const rim=new THREE.PointLight(0xffc98c,32,18);rim.position.set(2,3,-4);scene.add(rim);
  const king=new THREE.Group();scene.add(king);
- const walnut=new THREE.MeshPhysicalMaterial({color:0x89502c,roughness:.24,metalness:0,clearcoat:.88,clearcoatRoughness:.14});
- const darkWalnut=new THREE.MeshPhysicalMaterial({color:0x482817,roughness:.29,clearcoat:.58});
- const polishedEdge=new THREE.MeshPhysicalMaterial({color:0xb47a4a,roughness:.19,metalness:.12,clearcoat:1});
- const antiqueGold=new THREE.MeshPhysicalMaterial({color:0xc59a5b,roughness:.23,metalness:.68,clearcoat:.8});
- // Hand-turned king body: broad weighted foot, elegant neck, shoulders and a raised crown drum.
- const profile=[[0,0],[.53,0],[.67,.025],[.72,.065],[.735,.12],[.71,.17],[.65,.205],[.54,.225],[.43,.27],[.34,.37],[.29,.52],[.255,.78],[.245,1.02],[.27,1.19],[.35,1.32],[.46,1.39],[.51,1.45],[.52,1.52],[.49,1.58],[.43,1.61],[.42,1.68],[.45,1.73],[.45,1.79],[.39,1.83],[.3,1.85],[0,1.85]];
+ const walnut=new THREE.MeshPhysicalMaterial({color:0x75401f,roughness:.3,metalness:0,clearcoat:.72,clearcoatRoughness:.2});
+ const darkWalnut=new THREE.MeshPhysicalMaterial({color:0x3c2115,roughness:.32,clearcoat:.5});
+ const edgeWood=new THREE.MeshPhysicalMaterial({color:0xa86d3e,roughness:.24,clearcoat:.8});
+ const gold=new THREE.MeshPhysicalMaterial({color:0xd5ad68,roughness:.2,metalness:.72,clearcoat:1});
+ const ivory=new THREE.MeshPhysicalMaterial({color:0xe9d7b6,roughness:.28,metalness:.08,clearcoat:.55});
+ // Traditional turned king silhouette: stepped weighted base, tapered shaft,
+ // rounded shoulder, collar and a smooth flared crown (not rook-like battlements).
+ const profile=[
+  [0,0],[.48,0],[.62,.025],[.69,.075],[.70,.13],[.67,.18],[.57,.215],
+  [.47,.25],[.39,.31],[.34,.42],[.30,.58],[.275,.82],[.27,1.04],
+  [.29,1.18],[.35,1.29],[.43,1.36],[.48,1.42],[.49,1.48],
+  [.46,1.53],[.38,1.56],[.34,1.62],[.37,1.68],[.43,1.74],
+  [.47,1.80],[.46,1.86],[.40,1.90],[.30,1.92],[0,1.92]
+ ];
  const body=new THREE.Mesh(new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),192),walnut);
- body.position.y=-.96;body.castShadow=true;body.receiveShadow=true;king.add(body);
- // Crown bands, a narrow gold reveal and fine turned details.
+ body.position.y=-1.02;body.castShadow=true;body.receiveShadow=true;king.add(body);
+ // Fine turned bands make the woodwork read as a crafted, polished chess piece.
  for(const [radius,tube,y,mat] of [
-  [.68,.012,-.84,polishedEdge],[.705,.016,-.79,darkWalnut],
-  [.31,.012,.39,polishedEdge],[.275,.009,.47,darkWalnut],[.245,.008,.52,polishedEdge],
-  [.445,.018,.66,antiqueGold],[.445,.014,.79,polishedEdge]
- ]){const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,12,144),mat);ring.rotation.x=Math.PI/2;ring.position.y=y;ring.castShadow=true;king.add(ring);}
- // Raised crown rim with alternating rounded merlons, all in matching polished walnut.
- const crownY=.89, crownRadius=.39;
- const crownRim=new THREE.Mesh(new THREE.TorusGeometry(crownRadius,.052,20,144),darkWalnut);
- crownRim.rotation.x=Math.PI/2;crownRim.position.y=crownY; crownRim.castShadow=true;king.add(crownRim);
- for(let i=0;i<8;i++){
-  const angle=i*Math.PI/4, radius=.385;
-  const merlon=new THREE.Mesh(new THREE.CylinderGeometry(.064,.09,.22,32,1),walnut);
-  merlon.position.set(Math.cos(angle)*radius,1.055,Math.sin(angle)*radius);
-  merlon.rotation.z=-Math.cos(angle)*.12;merlon.rotation.x=Math.sin(angle)*.12;
-  merlon.castShadow=true;king.add(merlon);
-  const cap=new THREE.Mesh(new THREE.SphereGeometry(.064,24,16),polishedEdge);
-  cap.position.set(Math.cos(angle)*radius,1.17,Math.sin(angle)*radius);cap.scale.set(1,.72,1);king.add(cap);
+  [.65,.014,-.91,edgeWood],[.685,.012,-.84,darkWalnut],
+  [.30,.012,.12,edgeWood],[.278,.009,.28,darkWalnut],
+  [.43,.014,.40,edgeWood],[.475,.012,.48,gold],
+  [.465,.012,.84,gold],[.405,.009,.89,edgeWood]
+ ]){
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,12,144),mat);
+  ring.rotation.x=Math.PI/2;ring.position.y=y;ring.castShadow=true;king.add(ring);
  }
- // The king's unmistakable cross: a sculpted vertical finial and a softly rounded crossbar.
- const cross=new THREE.Group();cross.position.set(0,1.27,0);king.add(cross);
- const stem=new THREE.Mesh(new THREE.CylinderGeometry(.047,.065,.34,32),antiqueGold);stem.position.y=.12;stem.castShadow=true;cross.add(stem);
- const orb=new THREE.Mesh(new THREE.SphereGeometry(.072,32,24),antiqueGold);orb.position.y=.29;cross.add(orb);
- const vertical=new THREE.Mesh(new THREE.CapsuleGeometry(.045,.25,8,20),antiqueGold);vertical.position.y=.48;vertical.castShadow=true;cross.add(vertical);
- const horizontal=new THREE.Mesh(new THREE.CapsuleGeometry(.042,.2,8,20),antiqueGold);horizontal.rotation.z=Math.PI/2;horizontal.position.y=.48;horizontal.castShadow=true;cross.add(horizontal);
- // Subtle concentric grain/inlay at the foot and shoulder catches the warm studio light.
- for(let i=0;i<6;i++){
-  const y=-.48+i*.17,r=.29-i*.014;
-  const line=new THREE.Mesh(new THREE.TorusGeometry(r,.0055,8,112),polishedEdge);
+ // A small rounded crown dome, clearly distinct from the neck.
+ const crown=new THREE.Mesh(new THREE.SphereGeometry(.365,64,40,0,Math.PI*2,0,Math.PI*.53),walnut);
+ crown.position.y=.79;crown.scale.set(1,.72,1);crown.castShadow=true;king.add(crown);
+ const crownBand=new THREE.Mesh(new THREE.TorusGeometry(.405,.035,18,144),gold);
+ crownBand.rotation.x=Math.PI/2;crownBand.position.y=.79; crownBand.castShadow=true;king.add(crownBand);
+ // Prominent, centered gold cross with a solid stem, rounded arms and a visible finial.
+ const cross=new THREE.Group();cross.position.set(0,1.10,0);king.add(cross);
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.052,.068,.34,32),gold);
+ stem.position.y=.17;stem.castShadow=true;cross.add(stem);
+ const vertical=new THREE.Mesh(new THREE.CapsuleGeometry(.055,.34,8,24),gold);
+ vertical.position.y=.48;vertical.castShadow=true;cross.add(vertical);
+ const horizontal=new THREE.Mesh(new THREE.CapsuleGeometry(.052,.23,8,24),gold);
+ horizontal.rotation.z=Math.PI/2;horizontal.position.y=.48;horizontal.castShadow=true;cross.add(horizontal);
+ const finial=new THREE.Mesh(new THREE.SphereGeometry(.065,32,24),gold);
+ finial.position.y=.76;finial.castShadow=true;cross.add(finial);
+ // Small gold studs on the crown band add a restrained hand-finished detail.
+ for(let i=0;i<12;i++){
+  const a=i*Math.PI/6;
+  const stud=new THREE.Mesh(new THREE.SphereGeometry(.018,16,12),ivory);
+  stud.position.set(Math.cos(a)*.405,.79,Math.sin(a)*.405);king.add(stud);
+ }
+ // Concentric turned lines at the foot catch the studio lighting.
+ for(let i=0;i<4;i++){
+  const y=-.73+i*.075,r=.59-i*.025;
+  const line=new THREE.Mesh(new THREE.TorusGeometry(r,.006,8,112),edgeWood);
   line.rotation.x=Math.PI/2;line.position.y=y;king.add(line);
  }
- king.scale.setScalar(1.08);
+ king.scale.setScalar(1.02);
  function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
  new ResizeObserver(resize).observe(host);resize();
  const canvas=renderer.domElement;canvas.style.touchAction='pan-y';canvas.style.cursor='grab';
- let dragging=false,lastX=0,lastY=0,dragYaw=0,targetTilt=-.06;
+ let dragging=false,lastX=0,lastY=0,dragYaw=0,targetTilt=-.045;
  canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing'});
- canvas.addEventListener('pointermove',e=>{if(!dragging)return;dragYaw+=(e.clientX-lastX)*.012;targetTilt=Math.max(-.22,Math.min(.16,targetTilt+(e.clientY-lastY)*.002));lastX=e.clientX;lastY=e.clientY});
+ canvas.addEventListener('pointermove',e=>{if(!dragging)return;dragYaw+=(e.clientX-lastX)*.01;targetTilt=Math.max(-.16,Math.min(.12,targetTilt+(e.clientY-lastY)*.0015));lastX=e.clientX;lastY=e.clientY});
  const releaseKing=()=>{dragging=false;canvas.style.cursor='grab'};
  canvas.addEventListener('pointerup',releaseKing);canvas.addEventListener('pointercancel',releaseKing);canvas.addEventListener('lostpointercapture',releaseKing);
  const clock=new THREE.Clock();
- renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();if(!reduceMotion){king.rotation.y+=(((t/22)*Math.PI*2+dragYaw)-king.rotation.y)*.045;king.rotation.x+=(targetTilt-king.rotation.x)*.07;king.position.y=Math.sin(t*.72)*.045;key.position.x=-4+Math.sin(t*.22)*.65;rim.position.x=2+Math.cos(t*.3)*.4;}else{king.rotation.y=dragYaw;king.rotation.x=targetTilt}renderer.render(scene,camera)});
+ renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();if(!reduceMotion){king.rotation.y+=(((t/28)*Math.PI*2+dragYaw)-king.rotation.y)*.04;king.rotation.x+=(targetTilt-king.rotation.x)*.07;king.position.y=Math.sin(t*.68)*.025;key.position.x=-4+Math.sin(t*.22)*.65;rim.position.x=2+Math.cos(t*.3)*.4;}else{king.rotation.y=dragYaw;king.rotation.x=targetTilt}renderer.render(scene,camera)});
 }
 function setupBoard(){
  const host=document.querySelector('.board-3d-stage');if(!host)return;
