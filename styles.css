@@ -958,7 +958,7 @@ html[data-theme=dark] .bot-choice{background:linear-gradient(145deg,#38291d,#261
  background-image:
   linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px),
   linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),
-  conic-gradient(from 90deg at 25% 25%,rgba(111,77,48,.105) 0 25%,rgba(255,255,255,.12) 0 50%,rgba(111,77,48,.105) 0 75%,rgba(255,255,255,.12) 0);
+  repeating-conic-gradient(rgba(111,77,48,.105) 0% 25%,rgba(255,255,255,.12) 0% 50%);
  background-size:160px 160px,160px 160px,160px 160px;
  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.78) 58%,rgba(0,0,0,.35) 100%);
 }
@@ -978,7 +978,7 @@ html[data-theme=dark] .bot-choice{background:linear-gradient(145deg,#38291d,#261
 .ring.r2{border-color:rgba(149,105,63,.22)}
 .stage-chip{border-color:rgba(160,119,77,.25);background:rgba(255,250,241,.82);box-shadow:0 16px 38px rgba(68,43,24,.1),inset 0 1px #fff}
 html[data-theme=dark] #landing{background-color:#1c1510;background-image:radial-gradient(ellipse at 50% 2%,rgba(100,69,43,.2),transparent 52%),linear-gradient(180deg,rgba(28,21,16,.88),rgba(28,21,16,.96))}
-html[data-theme=dark] #landing:before{opacity:.42;background-image:linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),conic-gradient(from 90deg at 25% 25%,rgba(208,169,125,.095) 0 25%,rgba(255,255,255,.025) 0 50%,rgba(208,169,125,.095) 0 75%,rgba(255,255,255,.025) 0);background-size:160px 160px,160px 160px,160px 160px}
+html[data-theme=dark] #landing:before{opacity:.42;background-image:linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),repeating-conic-gradient(rgba(208,169,125,.095) 0% 25%,rgba(255,255,255,.025) 0% 50%);background-size:160px 160px,160px 160px,160px 160px}
 html[data-theme=dark] #landing:after{opacity:.12}
 html[data-theme=dark] .stage-chip{background:rgba(43,31,22,.86);border-color:rgba(197,154,99,.25);color:#d7c3ac}
 @media(max-width:760px){.pawn-wrap{height:350px;width:min(100%,290px)}.stage-glow{width:300px;height:300px}}
