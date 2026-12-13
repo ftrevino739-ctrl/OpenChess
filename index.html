@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f2ea">
 <meta name="description" content="OpenChess is a free, open-source chess game. Play friends, practice against the computer, and help build the game together.">
 <title>OpenChess — Play chess together</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=20261212-11">
+<link rel="stylesheet" href="./styles.css?v=20261212-12">
 
 </head>
 <body>
@@ -232,7 +232,8 @@ import * as THREE from 'https://esm.sh/three@0.160.0';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function makeRenderer(host,id){
  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));
+ const compact3D=matchMedia('(max-width: 680px)').matches;
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,compact3D?1.2:1.6));
  renderer.setSize(host.clientWidth,host.clientHeight);
  renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -270,11 +271,23 @@ function setupPawn(){
   const y=-.48+i*.19,r=.29-i*.018;
   const line=new THREE.Mesh(new THREE.TorusGeometry(r,.006,8,96),polishedEdge);line.rotation.x=Math.PI/2;line.position.y=y;pawn.add(line);
  }
+ // A pair of fine turned collars define the shoulder and neck like a hand-finished heirloom piece.
+ for(const [radius,tube,y,material] of [[.315,.012,.39,polishedEdge],[.275,.009,.47,darkWalnut],[.245,.008,.52,polishedEdge]]){
+  const collar=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,10,120),material);
+  collar.rotation.x=Math.PI/2;collar.position.y=y;pawn.add(collar);
+ }
  pawn.scale.setScalar(1.12);
  function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
  new ResizeObserver(resize).observe(host);resize();
+ const canvas=renderer.domElement;
+ canvas.style.touchAction='pan-y';canvas.style.cursor='grab';
+ let dragging=false,lastX=0,lastY=0,dragYaw=0,targetTilt=-.06;
+ canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing'});
+ canvas.addEventListener('pointermove',e=>{if(!dragging)return;dragYaw+=(e.clientX-lastX)*.012;targetTilt=Math.max(-.22,Math.min(.16,targetTilt+(e.clientY-lastY)*.002));lastX=e.clientX;lastY=e.clientY});
+ const releasePawn=()=>{dragging=false;canvas.style.cursor='grab'};
+ canvas.addEventListener('pointerup',releasePawn);canvas.addEventListener('pointercancel',releasePawn);canvas.addEventListener('lostpointercapture',releasePawn);
  const clock=new THREE.Clock();
- renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();if(!reduceMotion){pawn.rotation.y=(t/18)*Math.PI*2;pawn.position.y=Math.sin(t*.85)*.055;key.position.x=-4+Math.sin(t*.22)*.8;rim.position.x=2+Math.cos(t*.3)*.5;}renderer.render(scene,camera)});
+ renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();if(!reduceMotion){pawn.rotation.y+=(((t/22)*Math.PI*2+dragYaw)-pawn.rotation.y)*.045;pawn.rotation.x+=(targetTilt-pawn.rotation.x)*.07;pawn.position.y=Math.sin(t*.72)*.045;key.position.x=-4+Math.sin(t*.22)*.65;rim.position.x=2+Math.cos(t*.3)*.4;}else{pawn.rotation.y=dragYaw;pawn.rotation.x=targetTilt}renderer.render(scene,camera)});
 }
 function setupBoard(){
  const host=document.querySelector('.board-3d-stage');if(!host)return;
@@ -309,20 +322,44 @@ function setupBoard(){
  function addPiece(x,z,isLight,type){
   const g=new THREE.Group(),mat=isLight?pieceWood:darkWood,scale=({king:1.22,queen:1.16,rook:1.02,bishop:1.08,knight:1.04,pawn:.86})[type]||1;
   const shape=profile.map(([r,y])=>new THREE.Vector2(r*(type==='rook'&&y>.45?1.25:1),y*scale));
-  const body=new THREE.Mesh(new THREE.LatheGeometry(shape,48),mat);body.castShadow=true;g.add(body);
-  const foot=new THREE.Mesh(new THREE.TorusGeometry(.17,.018,8,40),crownGold);foot.rotation.x=Math.PI/2;foot.position.y=.045;g.add(foot);
+  const body=new THREE.Mesh(new THREE.LatheGeometry(shape,72),mat);body.castShadow=true;body.receiveShadow=true;g.add(body);
+  const foot=new THREE.Mesh(new THREE.TorusGeometry(.17,.018,10,56),crownGold);foot.rotation.x=Math.PI/2;foot.position.y=.045;g.add(foot);
+  const collar=new THREE.Mesh(new THREE.TorusGeometry(.145,.012,10,48),crownGold);collar.rotation.x=Math.PI/2;collar.position.y=.19*scale;g.add(collar);
   if(type==='king'||type==='queen'){
-   const orb=new THREE.Mesh(new THREE.SphereGeometry(type==='king'?.095:.075,24,18),mat);orb.position.y=.63*scale;g.add(orb);
-   if(type==='king'){const cross=new THREE.Mesh(new THREE.BoxGeometry(.045,.19,.045),crownGold);cross.position.y=.79*scale;g.add(cross);const crossbar=new THREE.Mesh(new THREE.BoxGeometry(.14,.045,.045),crownGold);crossbar.position.y=.82*scale;g.add(crossbar)}
+   const crownBand=new THREE.Mesh(new THREE.CylinderGeometry(.16,.19,.075,32),crownGold);crownBand.position.y=.585*scale;g.add(crownBand);
+   if(type==='king'){
+    const orb=new THREE.Mesh(new THREE.SphereGeometry(.075,28,20),mat);orb.position.y=.66*scale;g.add(orb);
+    const stem=new THREE.Mesh(new THREE.BoxGeometry(.045,.2,.045),crownGold);stem.position.y=.79*scale;g.add(stem);
+    const crossbar=new THREE.Mesh(new THREE.BoxGeometry(.15,.045,.045),crownGold);crossbar.position.y=.83*scale;g.add(crossbar);
+   }else{
+    for(let k=0;k<7;k++){const a=(k/7)*Math.PI*2;const spike=new THREE.Mesh(new THREE.ConeGeometry(.035,.15,10),crownGold);spike.position.set(Math.cos(a)*.14,.69*scale,Math.sin(a)*.14);g.add(spike)}
+    const jewel=new THREE.Mesh(new THREE.SphereGeometry(.055,20,16),crownGold);jewel.position.y=.72*scale;g.add(jewel);
+   }
   }else if(type==='rook'){
-   const cap=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.09,8),mat);cap.position.y=.61*scale;g.add(cap);
-   for(let k=0;k<4;k++){const tooth=new THREE.Mesh(new THREE.BoxGeometry(.075,.09,.075),mat);const a=k*Math.PI/2;tooth.position.set(Math.cos(a)*.115,.69*scale,Math.sin(a)*.115);g.add(tooth)}
+   const cap=new THREE.Mesh(new THREE.CylinderGeometry(.17,.18,.095,12),mat);cap.position.y=.62*scale;g.add(cap);
+   for(let k=0;k<8;k++){const a=k*Math.PI/4;const tooth=new THREE.Mesh(new THREE.BoxGeometry(.065,.1,.075),mat);tooth.position.set(Math.cos(a)*.135,.69*scale,Math.sin(a)*.135);tooth.rotation.y=-a;g.add(tooth)}
+   const inset=new THREE.Mesh(new THREE.TorusGeometry(.145,.012,8,48),crownGold);inset.rotation.x=Math.PI/2;inset.position.y=.57*scale;g.add(inset);
   }else if(type==='bishop'){
-   const tip=new THREE.Mesh(new THREE.SphereGeometry(.07,20,16),mat);tip.position.y=.69*scale;g.add(tip);
-   const slash=new THREE.Mesh(new THREE.BoxGeometry(.025,.18,.025),crownGold);slash.rotation.z=.48;slash.position.y=.55*scale;g.add(slash);
+   const tip=new THREE.Mesh(new THREE.ConeGeometry(.085,.2,24),mat);tip.position.y=.69*scale;g.add(tip);
+   const finial=new THREE.Mesh(new THREE.SphereGeometry(.045,20,16),crownGold);finial.position.y=.79*scale;g.add(finial);
+   const slash=new THREE.Mesh(new THREE.BoxGeometry(.028,.19,.035),crownGold);slash.rotation.z=.55;slash.position.y=.55*scale;g.add(slash);
   }else if(type==='knight'){
-   const head=new THREE.Mesh(new THREE.ConeGeometry(.13,.31,5),mat);head.rotation.z=-.42;head.position.set(.015,.66*scale,0);g.add(head);
-  }else{const head=new THREE.Mesh(new THREE.SphereGeometry(.095,20,16),mat);head.position.y=.56*scale;g.add(head)}
+   // A bevelled horse-head silhouette replaces the generic cone, with a muzzle, eye and flowing mane.
+   const horse=new THREE.Shape();
+   horse.moveTo(-.16,.12);horse.quadraticCurveTo(-.23,.31,-.13,.48);horse.lineTo(-.09,.67);
+   horse.quadraticCurveTo(-.02,.76,.075,.68);horse.lineTo(.16,.54);
+   horse.quadraticCurveTo(.25,.52,.27,.43);horse.lineTo(.18,.35);
+   horse.quadraticCurveTo(.12,.31,.13,.18);horse.closePath();
+   const headGeometry=new THREE.ExtrudeGeometry(horse,{depth:.14,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.022,bevelThickness:.022});
+   const head=new THREE.Mesh(headGeometry,mat);head.position.set(0,.16*scale,-.07);head.castShadow=true;g.add(head);
+   const muzzle=new THREE.Mesh(new THREE.SphereGeometry(.052,20,16),mat);muzzle.position.set(.23,.57*scale,0);g.add(muzzle);
+   const eye=new THREE.Mesh(new THREE.SphereGeometry(.018,12,10),crownGold);eye.position.set(.11,.78*scale,.12);g.add(eye);
+   const manePath=new THREE.CatmullRomCurve3([new THREE.Vector3(-.13,.67*scale,.09),new THREE.Vector3(-.19,.77*scale,.09),new THREE.Vector3(-.1,.83*scale,.09),new THREE.Vector3(-.025,.77*scale,.09)]);
+   const mane=new THREE.Mesh(new THREE.TubeGeometry(manePath,20,.022,8,false),crownGold);g.add(mane);
+  }else{
+   const head=new THREE.Mesh(new THREE.SphereGeometry(.095,28,20),mat);head.position.y=.56*scale;g.add(head);
+   const bead=new THREE.Mesh(new THREE.TorusGeometry(.085,.009,8,40),crownGold);bead.rotation.x=Math.PI/2;bead.position.y=.49*scale;g.add(bead);
+  }
   g.position.set((x-3.5)*.7,.06,(z-3.5)*.7);board.add(g);
  }
  const back=['rook','knight','bishop','queen','king','bishop','knight','rook'];
