@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=20261213-13">
+<link rel="stylesheet" href="./styles.css?v=20261213-14">
 
 </head>
 <body>
@@ -89,56 +89,56 @@ function render(){let board=$('board');board.innerHTML='';let rows=game.board();
 function renderMoves(){let h=game.history();$('moveList').innerHTML=h.length?h.map((m,i)=>(i%2===0?'<div><b>'+(Math.floor(i/2)+1)+'.</b> ':'')+m+(i%2===1?'</div>':'')).join(''):'No moves yet'}
 function squareClick(sq){if(!clockRunning||timeoutLoser||game.isGameOver()||busy)return;if(mode==='online'&&conn&&game.turn()!==myColor)return;let p=game.get(sq);if(selected&&legal.includes(sq)){let color=game.turn(),m;try{m=game.move({from:selected,to:sq,promotion:'q'})}catch{}selected=null;legal=[];if(m){clocks[color]+=increment;lastTick=performance.now();if(mode==='online'&&conn)conn.send({type:'move',move:{from:m.from,to:m.to,promotion:m.promotion},clocks:clocks});render();afterMove()}else render();return}if(p&&p.color===game.turn()){selected=sq;legal=game.moves({square:sq,verbose:true}).map(m=>m.to)}else{selected=null;legal=[]}render()}
 function afterMove(){if(game.isGameOver()){stopClock();$('gameStatus').textContent=game.isCheckmate()?'Checkmate':'Draw';return}if((mode==='computer'||mode==='masters')&&game.turn()==='b')setTimeout(aiMove,120)}
-function evaluate(){
- const value={p:100,n:325,b:335,r:510,q:950,k:0};let score=0;
- const board=game.board();
- for(let r=0;r<8;r++)for(let c=0;c<8;c++){
-  const p=board[r][c];if(!p)continue;
-  const sign=p.color==='b'?1:-1,center=7-(Math.abs(3.5-r)+Math.abs(3.5-c));
-  let positional=0;
-  if(p.type==='p')positional=(p.color==='b'?(r-1):(6-r))*9+(3.5-Math.abs(3.5-c))*3;
-  if(p.type==='n')positional=center*8;
-  if(p.type==='b')positional=center*5;
-  if(p.type==='r')positional=(p.color==='b'?r:7-r)*1.5;
-  if(p.type==='q')positional=center*2;
-  if(p.type==='k')positional=-center*2;
-  score+=sign*(value[p.type]+positional);
+// Run chess search away from the UI thread so deep bot turns never freeze the page.
+let botWorker=null,botRequest=0;
+function getBotWorker(){
+ if(botWorker)return botWorker;
+ const source=`
+ import { Chess } from 'https://esm.sh/chess.js@1.4.0';
+ const values={p:100,n:325,b:335,r:510,q:950,k:0};
+ function evaluate(g){
+  let score=0;const b=g.board();
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(!p)continue;const sign=p.color==='b'?1:-1,center=7-(Math.abs(3.5-r)+Math.abs(3.5-c));let pos=0;
+   if(p.type==='p')pos=(p.color==='b'?(r-1):(6-r))*9+(3.5-Math.abs(3.5-c))*3;
+   if(p.type==='n')pos=center*8;if(p.type==='b')pos=center*5;if(p.type==='r')pos=(p.color==='b'?r:7-r)*1.5;if(p.type==='q')pos=center*2;if(p.type==='k')pos=-center*2;
+   score+=sign*(values[p.type]+pos);
+  }return score;
  }
- return score;
-}
-function orderedMoves(moves){
- const worth={p:100,n:325,b:335,r:510,q:950,k:20000};
- return moves.sort((a,b)=>{
-  const rank=m=>((m.captured?10*worth[m.captured]-worth[m.piece]:0)+(m.promotion?worth[m.promotion]:0)+(m.san&&m.san.includes('+')?35:0));
-  return rank(b)-rank(a);
- });
-}
-function minimax(depth,alpha,beta,max){
- if(game.isCheckmate())return game.turn()==='w'?100000+depth:-100000-depth;
- if(depth===0||game.isDraw())return evaluate();
- const moves=orderedMoves(game.moves({verbose:true}));
- if(max){let best=-Infinity;for(const m of moves){game.move(m);const v=minimax(depth-1,alpha,beta,false);game.undo();if(v>best)best=v;if(best>alpha)alpha=best;if(beta<=alpha)break}return best}
- let best=Infinity;for(const m of moves){game.move(m);const v=minimax(depth-1,alpha,beta,true);game.undo();if(v<best)best=v;if(best<beta)beta=best;if(beta<=alpha)break}return best;
+ function order(ms){const v={p:100,n:325,b:335,r:510,q:950,k:20000};return ms.sort((a,b)=>((b.captured?10*v[b.captured]-v[b.piece]:0)+(b.promotion?v[b.promotion]:0))-((a.captured?10*v[a.captured]-v[a.piece]:0)+(a.promotion?v[a.promotion]:0)));}
+ function search(g,d,alpha,beta,max,ctx){
+  if(++ctx.nodes>ctx.limit)return evaluate(g);
+  if(g.isCheckmate())return g.turn()==='w'?100000+d:-100000-d;
+  if(d===0||g.isDraw())return evaluate(g);
+  const ms=order(g.moves({verbose:true}));if(max){let best=-Infinity;for(const m of ms){g.move(m);const v=search(g,d-1,alpha,beta,false,ctx);g.undo();if(v>best)best=v;if(best>alpha)alpha=best;if(beta<=alpha||ctx.nodes>ctx.limit)break;}return best;}
+  let best=Infinity;for(const m of ms){g.move(m);const v=search(g,d-1,alpha,beta,true,ctx);g.undo();if(v<best)best=v;if(best<beta)beta=best;if(beta<=alpha||ctx.nodes>ctx.limit)break;}return best;
+ }
+ self.onmessage=({data})=>{
+  const g=new Chess(data.fen),ms=order(g.moves({verbose:true}));if(!ms.length){self.postMessage({id:data.id,done:true});return;}
+  const maxDepth=data.level>=6?3:data.level>=4?3:2,ctx={nodes:0,limit:data.level>=6?180000:90000};let best=ms[0];
+  for(let d=1;d<=maxDepth;d++){let candidate=best,score=-Infinity;for(const m of ms){g.move(m);const v=search(g,d-1,-Infinity,Infinity,false,ctx);g.undo();if(v>score){score=v;candidate=m;}if(ctx.nodes>ctx.limit)break;}best=candidate;self.postMessage({id:data.id,move:{from:best.from,to:best.to,promotion:best.promotion||'q'},depth:d,nodes:ctx.nodes,done:d===maxDepth||ctx.nodes>ctx.limit});if(ctx.nodes>ctx.limit)break;}
+ };
+ `;
+ const blob=new Blob([source],{type:'text/javascript'});botWorker=new Worker(URL.createObjectURL(blob),{type:'module'});
+ return botWorker;
 }
 function aiMove(){
- if(!['computer','masters'].includes(mode)||game.turn()!=='b'||!clockRunning||timeoutLoser)return;
- busy=true;const started=performance.now();
- setTimeout(()=>{
-  if(timeoutLoser||!clockRunning){busy=false;return}
-  const moves=orderedMoves(game.moves({verbose:true}));
-  const depth=level>=7?4:level>=6?3:level>=5?3:level>=3?2:1;
-  let best=null,score=-Infinity;
-  for(const m of moves){
-   game.move(m);let v=minimax(depth-1,-Infinity,Infinity,false);game.undo();
-   if(level<5)v+=(Math.random()-.5)*((5-level)*8);
-   if(v>score){score=v;best=m}
-  }
-  clocks.b-=performance.now()-started;
-  if(clocks.b<=0){clocks.b=0;timeoutLoser='b';busy=false;stopClock();toast('The computer ran out of time');return}
-  if(best)game.move({from:best.from,to:best.to,promotion:'q'});
+ if(!['computer','masters'].includes(mode)||game.turn()!=='b'||!clockRunning||timeoutLoser||busy)return;
+ busy=true;$('gameStatus').textContent=botName+' is thinking…';
+ const id=++botRequest,worker=getBotWorker(),started=performance.now();let lastBest=null;
+ const fallback=setTimeout(()=>{if(id!==botRequest||!busy)return;worker.terminate();botWorker=null;busy=false;$('gameStatus').textContent='The engine took too long. Try again.';toast('The computer search was stopped to keep the page responsive.');},8000);
+ worker.onmessage=({data})=>{
+  if(data.id!==id)return;
+  if(data.move)lastBest=data.move;
+  if(!data.done)return;
+  clearTimeout(fallback);
+  if(!busy||timeoutLoser||!clockRunning){busy=false;return;}
+  if(lastBest)game.move(lastBest);
   busy=false;lastTick=performance.now();render();
-  if(game.isGameOver()){stopClock();$('gameStatus').textContent=game.isCheckmate()?'Checkmate':'Draw'}
- },30);
+  $('gameStatus').textContent=game.isCheckmate()?'Checkmate':game.isDraw()?'Draw':game.isCheck()?'Check':'Your turn';
+  if(game.isGameOver())stopClock();
+ };
+ worker.onerror=()=>{clearTimeout(fallback);busy=false;toast('The chess engine could not start. Refresh and try again.');};
+ worker.postMessage({id,fen:game.fen(),level});
 }
 $('undo').onclick=()=>{if(mode==='online'){toast('Unavailable in online games');return}if(!game.history().length)return;stopClock();game.undo();if(game.turn()==='b')game.undo();render();startClock()};
 $('flip').onclick=()=>{flipped=!flipped;render()};
