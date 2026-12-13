@@ -948,3 +948,37 @@ html[data-theme=dark] .playerbar,html[data-theme=dark] .game-panel{background:li
 html[data-theme=dark] .bot-choice{background:linear-gradient(145deg,#38291d,#261b13);border-color:#59432e;color:#f1e0cc}
 @media(max-width:760px){.hero{min-height:auto;padding-top:110px}.hero h1{font-size:clamp(48px,13vw,68px)}.section{padding-block:76px}.board{border-width:4px!important;padding:3px!important}.sq .piece{font-size:clamp(27px,8.5vw,45px)}}
 @media(prefers-reduced-motion:reduce){.feature-card,.sq .piece,.bot-choice{transition:none!important}}
+
+
+/* Checkerboard hero backdrop — a quiet, oversized chessboard across the whole landing page. */
+#landing{position:relative;isolation:isolate;overflow:clip;background-color:#f8f3ea;background-image:
+ radial-gradient(ellipse at 50% 2%,rgba(255,255,255,.88),transparent 52%),
+ linear-gradient(180deg,rgba(250,246,238,.80),rgba(250,246,238,.90));}
+#landing:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.56;
+ background-image:
+  linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px),
+  linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),
+  conic-gradient(from 90deg at 25% 25%,rgba(111,77,48,.105) 0 25%,rgba(255,255,255,.12) 0 50%,rgba(111,77,48,.105) 0 75%,rgba(255,255,255,.12) 0);
+ background-size:160px 160px,160px 160px,160px 160px;
+ mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.78) 58%,rgba(0,0,0,.35) 100%);
+}
+#landing:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.23;
+ background:repeating-linear-gradient(0deg,transparent 0 79px,rgba(113,78,49,.055) 80px,transparent 81px 160px),
+ repeating-linear-gradient(90deg,transparent 0 79px,rgba(113,78,49,.055) 80px,transparent 81px 160px);}
+#landing>.topbar,#landing>section{position:relative;z-index:1}
+#landing .hero{background:transparent}
+#landing .quick-ribbon{background:transparent}
+#landing .auth-section,#landing .about{background:transparent}
+#landing .section{background:transparent}
+.hero-stage{perspective:1200px}
+.pawn-wrap{width:min(100%,330px);height:410px;filter:drop-shadow(0 35px 35px rgba(61,37,20,.18))}
+.pawn-wrap canvas{filter:contrast(1.035) saturate(1.08)}
+.stage-glow{width:390px;height:390px;background:radial-gradient(circle,rgba(206,166,118,.36),rgba(224,199,164,.14) 48%,transparent 72%)}
+.ring{border-color:rgba(149,105,63,.36)}
+.ring.r2{border-color:rgba(149,105,63,.22)}
+.stage-chip{border-color:rgba(160,119,77,.25);background:rgba(255,250,241,.82);box-shadow:0 16px 38px rgba(68,43,24,.1),inset 0 1px #fff}
+html[data-theme=dark] #landing{background-color:#1c1510;background-image:radial-gradient(ellipse at 50% 2%,rgba(100,69,43,.2),transparent 52%),linear-gradient(180deg,rgba(28,21,16,.88),rgba(28,21,16,.96))}
+html[data-theme=dark] #landing:before{opacity:.42;background-image:linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),conic-gradient(from 90deg at 25% 25%,rgba(208,169,125,.095) 0 25%,rgba(255,255,255,.025) 0 50%,rgba(208,169,125,.095) 0 75%,rgba(255,255,255,.025) 0);background-size:160px 160px,160px 160px,160px 160px}
+html[data-theme=dark] #landing:after{opacity:.12}
+html[data-theme=dark] .stage-chip{background:rgba(43,31,22,.86);border-color:rgba(197,154,99,.25);color:#d7c3ac}
+@media(max-width:760px){.pawn-wrap{height:350px;width:min(100%,290px)}.stage-glow{width:300px;height:300px}}
