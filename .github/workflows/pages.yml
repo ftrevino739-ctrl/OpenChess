@@ -57,7 +57,7 @@ jobs:
           const css = readFileSync('styles.css', 'utf8');
           const count = (value) => html.split(value).length - 1;
           const required = [
-            ['external stylesheet linked', html.includes('./styles.css?v=20261212-11')],
+            ['external stylesheet linked', html.includes('./styles.css?v=20261212-12')],
             ['no inline style or visible CSS fragments', count('<style>') === 0 && !html.includes('48%,transparent 72%)} .pawn-wrap')],
             ['Google sign-in button', html.includes('data-provider="google"')],
             ['GitHub sign-in button', html.includes('data-provider="github"')],
@@ -77,7 +77,12 @@ jobs:
             ['guest entry buttons', html.includes('id="guestPlay"') && html.includes('id="guestPlayAuth"')],
             ['guest mode launches practice setup', html.includes("enterApp(true)") && html.includes("revealSetup('computer')")],
             ['scroll progress and 3D motion', html.includes('scrollProgress') && css.includes('scroll-lift') && css.includes('depth-arrive')],
-            ['Supabase browser config', html.includes('auth-config.js')]
+            ['Supabase browser config', html.includes('auth-config.js')],
+            ['mobile viewport safe-area support', html.includes('viewport-fit=cover')],
+            ['mobile 3D drag interaction', html.includes("canvas.style.touchAction='pan-y'") && html.includes("canvas.addEventListener('pointerdown'")],
+            ['sculpted horse and detailed 3D pieces', html.includes('new THREE.ExtrudeGeometry(horse') && html.includes('crownBand') && html.includes('manePath')],
+            ['mobile layout and board fit', css.includes('OPENCHESS MOBILE REFINEMENT') && css.includes('.game-main{width:100%') && css.includes('.app-main{display:block')],
+            ['Apple-inspired entry and scroll motion', css.includes('@keyframes oc-enter') && css.includes('@keyframes oc-scroll-reveal') && css.includes('animation-timeline:view()')]
           ];
           for (const [label, passed] of required) if (!passed) throw new Error('Missing or invalid: ' + label);
           console.log('OpenChess checks passed: external CSS, Google/GitHub only, one pawn and one board host.');
